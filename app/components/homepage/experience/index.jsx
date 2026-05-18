@@ -52,11 +52,13 @@ function Experience() {
                       height={200}
                       className="absolute bottom-0 opacity-80"
                     />
-                    <div className="flex justify-center">
-                      <p className="text-xs sm:text-sm text-[#16f2b3]">
-                        {experience.duration}
-                      </p>
-                    </div>
+                    {experience.duration ? (
+                      <div className="flex justify-center">
+                        <p className="text-xs sm:text-sm text-[#16f2b3]">
+                          {experience.duration}
+                        </p>
+                      </div>
+                    ) : null}
                     <div className="flex items-center gap-x-8 px-3 py-5">
                       <div className="text-violet-500 transition-all duration-300 hover:scale-125">
                         <BsPersonWorkspace size={36} />
@@ -68,6 +70,13 @@ function Experience() {
                         <p className="text-sm sm:text-base">
                           {experience.company}
                         </p>
+                        {experience.details?.length ? (
+                          <ul className="mt-3 list-disc list-inside text-sm sm:text-base text-[#d3d8f0]">
+                            {experience.details.map((detail, index) => (
+                              <li key={index}>{detail}</li>
+                            ))}
+                          </ul>
+                        ) : null}
                       </div>
                     </div>
                   </div>

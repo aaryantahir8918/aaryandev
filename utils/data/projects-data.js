@@ -7,7 +7,7 @@ export const projectsData = [
     {
         id: 1,
         name: 'CCI-Bot (College of Computing & Informatics)',
-        description: '• Deployed CCI-BOT, an on premise LLM chatbot trained on 10+ years of Drexel support data, serving 5,000+ students monthly. • Deployed on Drexel’s internal network (VPN-restricted), providing 24/7 autonomous query resolution. • Achieved 86% satisfaction via Drexel surveys and a 20% reduction in support wait times across Drexel’s CCI student user base. • Built on a self-hosted Linux server using Ollama, HuggingFace, vector storage, and n8n with no cloud dependency.',
+        description: "• Deployed CCI-BOT, an on premise LLM chatbot trained on 10+ years of Drexel support data, serving 5,000+ students monthly. • Deployed on Drexel's internal network (VPN-restricted), providing 24/7 autonomous query resolution. • Achieved 86% satisfaction rate via Drexel survey and 20% reduction in support wait times across Drexel's CCI student userbase. • Built on a self-hosted Linux server using Ollama, HuggingFace, Vector Storage, and n8n – fully on premise with no cloud dependency. • Tools: Ollama, HuggingFace, n8n, Vector Storage, Linux Server, TDX Ticket Handling",
         tools: ['Ollama', 'HuggingFace', 'n8n', 'Vector Storage', 'Linux Server', 'TDX Ticket Handling'],
         role: 'Full Stack Developer',
         code: 'Github',

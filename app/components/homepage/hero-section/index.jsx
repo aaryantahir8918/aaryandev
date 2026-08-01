@@ -163,17 +163,17 @@ function HeroSection() {
               </div>
               <div>
                 <span className="ml-12 lg:ml-24 text-cyan-400">has.</span>
-                <span className="mr-2 text-white">Multiple RealWorld Projects✅</span>
+                <span className="mr-2 text-white">Multiple RealWorld Projects</span>
                 <span className="text-amber-300">&amp;&amp;</span>
               </div>
               <div>
                 <span className="ml-12 lg:ml-24 text-cyan-400">has.</span>
-                <span className="mr-2 text-white">handsOnExperience === true ✅ </span>
+                <span className="mr-2 text-white">handsOnExperience === true</span>
                 <span className="text-amber-300">&amp;&amp;</span>
               </div>
               <div>
                 <span className="ml-12 lg:ml-24 text-cyan-400">has.</span>
-                <span className="mr-2 text-white">Strong Technical & Leadership Skills   ✅ </span>
+                <span className="mr-2 text-white">Strong Technical & Leadership Skills</span>
                 <span className="mr-2 text-amber-300">Proof=</span>
                 <span className="text-orange-400">Work</span>
               </div>

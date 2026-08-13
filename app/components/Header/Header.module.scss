@@ -1,0 +1,88 @@
+@use "../../../styles/mixins" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 25;
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.scrolled {
+  background: rgb(241 241 241 / 75%);
+  backdrop-filter: blur(10px);
+}
+
+.inner {
+  @include container;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: var(--type-nav);
+  letter-spacing: 0.02em;
+}
+
+.desktopNav {
+  display: flex;
+  gap: 2rem;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.navLink {
+  font-size: var(--type-nav);
+  color: var(--color-text-secondary);
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.menuButton {
+  display: none;
+  border: 0;
+  background: transparent;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  span {
+    display: block;
+    width: 26px;
+    height: 1px;
+    margin: 7px auto;
+    background: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    display: block;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-background-dark);
+  color: var(--color-background);
+  z-index: 24;
+  display: grid;
+  place-items: center;
+}
+
+.overlayNav {
+  display: grid;
+  gap: 1.5rem;
+  text-align: center;
+
+  a {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    font-weight: 300;
+  }
+}

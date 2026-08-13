@@ -1,43 +1,58 @@
-import { personalData } from "@/utils/data/personal-data";
-import AboutSection from "./components/homepage/about";
-import Blog from "./components/homepage/blog";
-import ContactSection from "./components/homepage/contact";
-import Education from "./components/homepage/education";
-import Experience from "./components/homepage/experience";
-import HeroSection from "./components/homepage/hero-section";
-import HomeWithIntro from "./components/home-with-intro";
-import Projects from "./components/homepage/projects";
-import Skills from "./components/homepage/skills";
+"use client";
 
-async function getData() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Description from "./components/Description";
+import Projects from "./components/Projects";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
+import Marquee from "./components/Marquee";
+import Preloader from "./components/Preloader";
+import CustomCursor from "./components/CustomCursor";
+import { sectionReveal } from "@/utils/animations";
 
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
-  }
+export default function Home() {
+  const [loading, setLoading] = useState(true);
+  const [cursorActive, setCursorActive] = useState(false);
+  const [cursorLabel, setCursorLabel] = useState("");
+  const mainRef = useRef(null);
 
-  const data = await res.json();
-
-  const filtered = data.filter((item) => item?.cover_image).sort(() => Math.random() - 0.5);
-
-  return filtered;
-};
-
-export default async function Home() {
-  const blogs = await getData();
+  useEffect(() => {
+    const cleanup = sectionReveal(mainRef);
+    return cleanup;
+  }, []);
 
   return (
-    <HomeWithIntro>
-      <div suppressHydrationWarning>
-        <HeroSection />
-        <AboutSection />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Education />
-        <Blog blogs={blogs} />
-        <ContactSection />
+    <>
+      <AnimatePresence>
+        {loading && <Preloader onDone={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      <CustomCursor active={cursorActive} label={cursorLabel} />
+
+      <div ref={mainRef} style={{ opacity: loading ? 0.001 : 1, transition: "opacity 0.4s ease" }}>
+        <Header />
+        <main
+          onMouseEnter={() => {
+            setCursorActive(false);
+            setCursorLabel("");
+          }}
+        >
+          <Hero />
+          <Description />
+          <Projects
+            onProjectHover={(hovering) => {
+              setCursorActive(hovering);
+              setCursorLabel(hovering ? "View" : "");
+            }}
+          />
+          <Marquee />
+          <Experience />
+          <Contact />
+        </main>
       </div>
-    </HomeWithIntro>
-  )
-};
+    </>
+  );
+}

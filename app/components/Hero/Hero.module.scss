@@ -1,0 +1,41 @@
+@use "../../../styles/mixins" as *;
+
+.hero {
+  min-height: 100svh;
+  padding-top: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 40px;
+}
+
+.inner {
+  @include container;
+}
+
+.kicker {
+  @include caption;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-size: var(--type-display);
+  font-weight: 300;
+  line-height: 0.95;
+  max-width: 14ch;
+}
+
+.copy {
+  margin-top: 2rem;
+  max-width: 48ch;
+  font-size: var(--type-body);
+  color: var(--color-text-secondary);
+}
+
+.scroll {
+  @include container;
+  font-size: var(--type-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}

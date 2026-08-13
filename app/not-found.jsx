@@ -1,21 +1,20 @@
-// @flow strict
-
 import Link from "next/link";
 
-function page() {
+export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen text-center">
-      <h1 className="text-6xl font-bold text-gray-800 dark:text-gray-100">404</h1>
-      <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">Page Not Found</p>
-      <p className="mt-2 text-gray-500 dark:text-gray-400">Sorry, the page you are looking for does not exist.</p>
-      <Link className="mt-5 flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 md:px-8 py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-        role="button" 
-        href="/"
-      >
-        Go to Home
-      </Link>
-    </div>
+    <main style={{ minHeight: "100svh", display: "grid", placeItems: "center", padding: "2rem" }}>
+      <section style={{ textAlign: "center" }}>
+        <p style={{ color: "var(--color-text-secondary)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          404
+        </p>
+        <h1 style={{ fontSize: "var(--type-h1)", fontWeight: 300, marginTop: "0.5rem" }}>Page not found</h1>
+        <p style={{ marginTop: "1rem", color: "var(--color-text-secondary)" }}>
+          I couldn’t find that page.
+        </p>
+        <Link href="/" style={{ color: "var(--color-accent)", marginTop: "1.2rem", display: "inline-block" }}>
+          Back home
+        </Link>
+      </section>
+    </main>
   );
-};
-
-export default page;
+}

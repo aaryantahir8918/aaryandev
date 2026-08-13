@@ -1,0 +1,14 @@
+.section {
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 1rem;
+
+  p {
+    white-space: nowrap;
+    font-size: var(--type-nav);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+}

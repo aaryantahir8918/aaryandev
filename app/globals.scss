@@ -1,0 +1,43 @@
+@use "../styles/variables";
+@use "../styles/reset";
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  cursor: none;
+}
+
+main {
+  overflow: clip;
+}
+
+section {
+  position: relative;
+}
+
+.revealWords {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.revealWord {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  body {
+    cursor: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

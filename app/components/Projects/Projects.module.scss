@@ -1,0 +1,87 @@
+@use "../../../styles/mixins" as *;
+
+.section {
+  padding-block: var(--section-padding);
+  border-top: 1px solid var(--color-border);
+  position: relative;
+}
+
+.inner {
+  @include container;
+}
+
+.kicker {
+  @include caption;
+}
+
+.heading {
+  margin-top: 0.8rem;
+  margin-bottom: 2.2rem;
+  font-size: var(--type-h1);
+  font-weight: 300;
+}
+
+.list {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.2fr 0.6fr 1.2fr;
+  align-items: center;
+  padding-block: 1.6rem;
+  cursor: none;
+
+  h3 {
+    font-size: clamp(1.3rem, 2.3vw, 2.3rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  p {
+    font-size: var(--type-caption);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  span {
+    color: var(--color-text-secondary);
+    font-size: var(--type-nav);
+  }
+
+  @media (max-width: 1000px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--color-background-dark);
+  color: var(--color-background);
+  padding: 1rem 1.2rem;
+  z-index: 26;
+  mix-blend-mode: normal;
+
+  small {
+    display: block;
+    margin-bottom: 0.25rem;
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+
+  strong {
+    font-weight: 400;
+  }
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}

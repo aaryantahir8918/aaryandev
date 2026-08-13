@@ -1,0 +1,42 @@
+@use "../../../styles/mixins" as *;
+
+.footer {
+  background: var(--color-background-dark);
+  color: var(--color-background);
+  padding-block: clamp(60px, 10vw, 120px);
+}
+
+.inner {
+  @include container;
+}
+
+.heading {
+  font-size: var(--type-h1);
+  line-height: 1;
+  font-weight: 300;
+  max-width: 14ch;
+}
+
+.links {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+
+  a {
+    color: var(--color-background);
+    border-bottom: 1px solid rgb(241 241 241 / 35%);
+    padding-bottom: 0.1rem;
+
+    &:hover {
+      color: #d6d8df;
+    }
+  }
+}
+
+.note {
+  margin-top: 2rem;
+  color: rgb(241 241 241 / 70%);
+  max-width: 54ch;
+  font-size: var(--type-body);
+}

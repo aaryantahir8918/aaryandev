@@ -1,0 +1,23 @@
+:root {
+  --color-background: #f1f1f1;
+  --color-background-dark: #1c1d20;
+  --color-text-primary: #1c1d20;
+  --color-text-secondary: #999999;
+  --color-accent: #455ce9;
+  --color-accent-hover: #334bd3;
+  --color-border: #e0e0e0;
+
+  /* General Sans is preferred; fallback stack keeps a close premium sans look when unavailable. */
+  --font-primary: "General Sans", "Inter", "Avenir Next", "Segoe UI", Roboto, sans-serif;
+
+  --type-display: clamp(4rem, 8vw, 9rem);
+  --type-h1: clamp(2.5rem, 5vw, 5rem);
+  --type-h2: clamp(1.5rem, 3vw, 2.5rem);
+  --type-body: clamp(1rem, 1.2vw, 1.25rem);
+  --type-caption: clamp(0.75rem, 1vw, 0.875rem);
+  --type-nav: clamp(0.875rem, 1vw, 1rem);
+
+  --section-padding: clamp(80px, 10vw, 200px);
+  --container-padding: clamp(20px, 5vw, 80px);
+  --max-width: 1400px;
+}

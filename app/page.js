@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import dynamic from "next/dynamic";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Description from "./components/Description";
@@ -10,11 +9,10 @@ import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
 import { sectionReveal } from "@/utils/animations";
 
-// Lazy load below-the-fold components to improve Initial Load JS
-const Projects = dynamic(() => import("./components/Projects"), { ssr: false });
-const Experience = dynamic(() => import("./components/Experience"));
-const Contact = dynamic(() => import("./components/Contact"));
-const Marquee = dynamic(() => import("./components/Marquee"));
+import Projects from "./components/Projects";
+import Experience from "./components/Experience";
+import Contact from "./components/Contact";
+import Marquee from "./components/Marquee";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);

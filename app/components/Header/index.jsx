@@ -1,17 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import MagneticButton from "../MagneticButton";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { personal } from "@/utils/data";
+import MagneticButton from "../MagneticButton";
 import styles from "./Header.module.scss";
 
 const links = [
   { href: "#projects", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#leadership", label: "Leadership" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -41,14 +40,6 @@ export default function Header() {
                 </a>
               </MagneticButton>
             ))}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.headerResumeBtn}
-            >
-              Resume
-            </a>
           </nav>
           <button
             className={styles.menuButton}

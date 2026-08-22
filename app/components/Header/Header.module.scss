@@ -45,25 +45,6 @@
   }
 }
 
-.headerResumeBtn {
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.4rem 0.95rem;
-  border-radius: 999px;
-  background: var(--color-text-primary);
-  color: var(--color-background);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.5rem;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    background: var(--color-accent);
-    transform: translateY(-1px);
-  }
-}
-
 .menuButton {
   display: none;
   border: 0;

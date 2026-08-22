@@ -13,39 +13,8 @@
   @include container;
 }
 
-.statusRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
 .kicker {
   @include caption;
-}
-
-.statusPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(69, 92, 233, 0.08);
-  border: 1px solid rgba(69, 92, 233, 0.2);
-  color: var(--color-accent);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.statusDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-  display: inline-block;
 }
 
 .title {
@@ -65,66 +34,6 @@
   line-height: 1.6;
 }
 
-.ctaRow {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2.5rem;
-  flex-wrap: wrap;
-}
-
-.primaryCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.6rem;
-  border-radius: 999px;
-  background: var(--color-text-primary);
-  color: var(--color-background);
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-
-  &:hover {
-    background: var(--color-accent);
-    transform: translateY(-2px);
-  }
-}
-
-.secondaryCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.85rem 1.4rem;
-  border-radius: 999px;
-  background: transparent;
-  border: 1px solid var(--color-border);
-  color: var(--color-text-primary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    transform: translateY(-2px);
-  }
-}
-
-.textCta {
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  padding: 0.85rem 1rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--color-text-primary);
-  }
-}
-
 .scroll {
   @include container;
   display: inline-flex;
@@ -141,4 +50,3 @@
     color: var(--color-text-primary);
   }
 }
-

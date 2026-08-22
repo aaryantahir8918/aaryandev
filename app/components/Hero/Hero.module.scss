@@ -11,14 +11,14 @@
   overflow: hidden;
 }
 
-.bgImage {
+.canvasWrapper {
   position: absolute;
   right: 5%;
   top: 15%;
   width: 40%;
   height: 70%;
   z-index: 0;
-  mix-blend-mode: multiply; /* Blends the white background of the image with the page background seamlessly */
+   /* Blends the white background of the image with the page background seamlessly */
   pointer-events: none;
   opacity: 0.9;
 

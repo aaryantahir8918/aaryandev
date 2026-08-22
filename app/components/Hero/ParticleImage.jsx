@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import styles from "./Hero.module.scss";
 
 export default function ParticleImage() {
   const canvasRef = useRef(null);
@@ -16,9 +15,10 @@ export default function ParticleImage() {
     const ctx = canvas.getContext("2d", { alpha: true });
     
     let particles = [];
-    let animationState = { progress: 1 }; // 1 = scattered, 0 = assembled
+    // Separate the two animations to avoid GSAP overwriting conflicts
+    let anim = { entrance: 1, scroll: 0 }; 
     let w, h;
-    let img;
+    let img = new Image();
     let rafId;
     
     const offCanvas = document.createElement("canvas");
@@ -26,13 +26,13 @@ export default function ParticleImage() {
 
     const initParticles = () => {
       particles = [];
-      
+      if (!w || !h || !img.width) return;
+
       const scale = Math.min(w / img.width, h / img.height) * 0.95; 
       const drawW = Math.floor(img.width * scale);
       const drawH = Math.floor(img.height * scale);
       
-      // Dynamic density based on size to maintain ~15k-25k particles max
-      let density = Math.max(2, Math.floor(drawW / 150));
+      let density = Math.max(2, Math.floor(drawW / 120));
       
       const offsetX = (w - drawW) / 2;
       const offsetY = (h - drawH) / 2;
@@ -53,13 +53,11 @@ export default function ParticleImage() {
             const targetX = x + offsetX;
             const targetY = y + offsetY;
             
-            // Scatter from random directions far away, mostly top/sides
             const angle = Math.random() * Math.PI * 2;
             const radius = Math.random() * Math.max(w, h) * 1.5 + Math.max(w, h)*0.5;
             const startX = targetX + Math.cos(angle) * radius;
-            const startY = targetY + Math.sin(angle) * radius - h; // biased upwards so they fall in
+            const startY = targetY + Math.sin(angle) * radius - h;
             
-            // We use the exact pixel color from the image (mostly black/grey)
             const r = imgData[index];
             const g = imgData[index + 1];
             const b = imgData[index + 2];
@@ -69,7 +67,6 @@ export default function ParticleImage() {
               targetY,
               startX,
               startY,
-              // Cache color string for performance
               color: `rgba(${r},${g},${b},${alpha/255})`
             });
           }
@@ -80,10 +77,10 @@ export default function ParticleImage() {
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       
-      const p = animationState.progress;
+      // Combine the two values (clamped to 1)
+      const p = Math.min(1, anim.entrance + anim.scroll);
       
-      // Opt: skip drawing if totally invisible/scattered way out
-      if (p > 0.99) return;
+      if (p > 0.99) return; // Save CPU when fully invisible
       
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
@@ -92,7 +89,6 @@ export default function ParticleImage() {
         const currentY = pt.targetY + (pt.startY - pt.targetY) * p;
         
         ctx.fillStyle = pt.color;
-        // The closer to target, the slightly larger/more solid they can be, or just constant size
         ctx.fillRect(currentX, currentY, 1.5, 1.5); 
       }
     };
@@ -109,41 +105,37 @@ export default function ParticleImage() {
         if (!canvas.parentElement) return;
         w = canvas.width = canvas.parentElement.clientWidth;
         h = canvas.height = canvas.parentElement.clientHeight;
-        if (img && img.complete) {
+        if (img.complete) {
           initParticles();
         }
       }, 200);
     };
 
     window.addEventListener("resize", handleResize);
-    
-    // Initial setup
     w = canvas.width = canvas.parentElement.clientWidth;
     h = canvas.height = canvas.parentElement.clientHeight;
 
-    img = new Image();
-    img.src = "/aaryandev-transparent.png"; // Processed image
+    img.src = "/aaryandev-transparent.png"; 
     img.onload = () => {
       initParticles();
-      
       rafId = requestAnimationFrame(renderLoop);
       
-      // Entrance Animation
-      gsap.to(animationState, {
-        progress: 0,
-        duration: 2.8,
+      // The preloader takes ~3.5 seconds total.
+      // Wait for it to finish before bringing the particles together.
+      gsap.to(anim, {
+        entrance: 0,
+        duration: 3.5,
         ease: "power3.inOut",
-        delay: 0.8 // Wait for preloader a bit
+        delay: 3.5 
       });
       
-      // Dissolve on Scroll
-      gsap.to(animationState, {
-        progress: 1,
+      gsap.to(anim, {
+        scroll: 1,
         scrollTrigger: {
-          trigger: "#top",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1.5 // Smooth scrubbing
+          trigger: document.documentElement,
+          start: 0,
+          end: window.innerHeight,
+          scrub: true
         }
       });
     };

@@ -13,20 +13,15 @@
 
 .canvasWrapper {
   position: absolute;
-  right: 5%;
-  top: 15%;
-  width: 40%;
-  height: 70%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-   /* Blends the white background of the image with the page background seamlessly */
   pointer-events: none;
   opacity: 0.9;
 
   @media (max-width: 900px) {
-    width: 60%;
-    right: -10%;
-    top: 30%;
-    opacity: 0.15; /* More faded on mobile so text is legible */
+    opacity: 0.15;
   }
 }
 

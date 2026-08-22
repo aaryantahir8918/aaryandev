@@ -15,7 +15,6 @@ export default function ParticleImage() {
     const ctx = canvas.getContext("2d", { alpha: true });
     
     let particles = [];
-    // Separate the two animations to avoid GSAP overwriting conflicts
     let anim = { entrance: 1, scroll: 0 }; 
     let w, h;
     let img = new Image();
@@ -28,14 +27,27 @@ export default function ParticleImage() {
       particles = [];
       if (!w || !h || !img.width) return;
 
-      const scale = Math.min(w / img.width, h / img.height) * 0.95; 
+      let targetW, targetH, targetX, targetY;
+      if (w <= 900) {
+        targetW = w * 0.60;
+        targetH = h * 0.70;
+        targetX = (w * 1.10) - targetW;
+        targetY = h * 0.30;
+      } else {
+        targetW = w * 0.40;
+        targetH = h * 0.70;
+        targetX = (w * 0.95) - targetW;
+        targetY = h * 0.15;
+      }
+
+      const scale = Math.min(targetW / img.width, targetH / img.height) * 0.95; 
       const drawW = Math.floor(img.width * scale);
       const drawH = Math.floor(img.height * scale);
       
       let density = Math.max(2, Math.floor(drawW / 120));
       
-      const offsetX = (w - drawW) / 2;
-      const offsetY = (h - drawH) / 2;
+      const offsetX = targetX + (targetW - drawW) / 2;
+      const offsetY = targetY + (targetH - drawH) / 2;
 
       offCanvas.width = drawW;
       offCanvas.height = drawH;
@@ -50,21 +62,21 @@ export default function ParticleImage() {
           const alpha = imgData[index + 3];
           
           if (alpha > 50) { 
-            const targetX = x + offsetX;
-            const targetY = y + offsetY;
+            const finalX = x + offsetX;
+            const finalY = y + offsetY;
             
             const angle = Math.random() * Math.PI * 2;
-            const radius = Math.random() * Math.max(w, h) * 1.5 + Math.max(w, h)*0.5;
-            const startX = targetX + Math.cos(angle) * radius;
-            const startY = targetY + Math.sin(angle) * radius - h;
+            const radius = Math.max(w, h) * (0.5 + Math.random() * 1.5);
+            const startX = finalX + Math.cos(angle) * radius;
+            const startY = finalY + Math.sin(angle) * radius;
             
             const r = imgData[index];
             const g = imgData[index + 1];
             const b = imgData[index + 2];
             
             particles.push({
-              targetX,
-              targetY,
+              targetX: finalX,
+              targetY: finalY,
               startX,
               startY,
               color: `rgba(${r},${g},${b},${alpha/255})`
@@ -77,10 +89,9 @@ export default function ParticleImage() {
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       
-      // Combine the two values (clamped to 1)
       const p = Math.min(1, anim.entrance + anim.scroll);
       
-      if (p > 0.99) return; // Save CPU when fully invisible
+      if (p > 0.99) return; 
       
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
@@ -120,8 +131,6 @@ export default function ParticleImage() {
       initParticles();
       rafId = requestAnimationFrame(renderLoop);
       
-      // The preloader takes ~3.5 seconds total.
-      // Wait for it to finish before bringing the particles together.
       gsap.to(anim, {
         entrance: 0,
         duration: 3.5,

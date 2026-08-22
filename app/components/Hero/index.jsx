@@ -22,12 +22,15 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 3.2 }}
           >
-            <Typewriter strings={[
-              "Based at Drexel University",
-              "Engineered Enterprise AI at Exelon",
-              "Founder & Lead Researcher at Vision AI",
-              "Current AI Co-op at Susquehanna (SIG)"
-            ]} />
+            <Typewriter 
+              pauseTime={3000}
+              strings={[
+                "Based at Drexel University",
+                "1 year of Experience at Exelon Peco",
+                "Drexel Research Founder & Lead",
+                "AI Co-op at Susquehanna (SIG)"
+              ]} 
+            />
           </motion.p>
           <HeadingReveal
             as="h1"

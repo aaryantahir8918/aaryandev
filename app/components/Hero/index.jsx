@@ -26,7 +26,7 @@ export default function Hero() {
         />
 
         <BodyReveal className={styles.copy}>
-          I build products and systems that make complex technology feel seamless — from embedded hardware and IoT microcontrollers to machine learning architectures.
+          I build and deploy production machine learning systems, real-time edge inference pipelines, and scalable on-premise LLM platforms — bridging deep hardware engineering with applied AI.
         </BodyReveal>
 
         <div className={styles.ctaRow}>

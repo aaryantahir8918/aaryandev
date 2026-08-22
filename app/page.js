@@ -7,6 +7,7 @@ import Hero from "./components/Hero";
 import Description from "./components/Description";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
+import Leadership from "./components/Leadership";
 import Contact from "./components/Contact";
 import Marquee from "./components/Marquee";
 import Preloader from "./components/Preloader";
@@ -50,9 +51,11 @@ export default function Home() {
           />
           <Marquee />
           <Experience />
+          <Leadership />
           <Contact />
         </main>
       </div>
     </>
   );
 }
+

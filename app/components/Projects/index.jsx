@@ -35,7 +35,12 @@ export default function Projects({ onProjectHover }) {
                 }}
               >
                 <div className={styles.titleCol}>
-                  <div className={styles.categoryBadge}>{project.category || "Project"}</div>
+                  <div className={styles.badgeRow}>
+                    <span className={styles.categoryBadge}>{project.category || "Project"}</span>
+                    {project.featured && (
+                      <span className={styles.featuredBadge}>Featured</span>
+                    )}
+                  </div>
                   <h3 className={styles.title}>
                     {primaryLink ? (
                       <a

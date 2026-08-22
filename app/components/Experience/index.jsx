@@ -62,15 +62,27 @@ export default function Experience() {
             <div className={styles.eduHeader}>
               <FiAward className={styles.awardIcon} />
               <div>
-                <span className={styles.eduCaption}>Education</span>
+                <span className={styles.eduCaption}>Education & Credentials</span>
                 <h4 className={styles.degree}>{education.degree}</h4>
+                <p className={styles.concentration}>{education.concentration}</p>
                 <p className={styles.institution}>
-                  {education.institution} • {education.location}
+                  {education.institution} • {education.location} • <span className={styles.timelineSpan}>{education.timeline}</span>
                 </p>
               </div>
             </div>
             <div className={styles.honorsBox}>
-              <strong>Honors:</strong> {education.honors}
+              <strong>Honors & Awards:</strong>
+              <div className={styles.honorsTags}>
+                {Array.isArray(education.honors) ? (
+                  education.honors.map((h) => (
+                    <span key={h} className={styles.honorTag}>
+                      {h}
+                    </span>
+                  ))
+                ) : (
+                  <span>{education.honors}</span>
+                )}
+              </div>
             </div>
             <p className={styles.eduDetail}>{education.highlights}</p>
           </div>

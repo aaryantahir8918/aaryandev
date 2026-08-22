@@ -21,16 +21,21 @@ export default function Description() {
               <Image
                 src="/profile.png"
                 alt={personal.name}
-                width={120}
-                height={120}
+                width={140}
+                height={140}
                 className={styles.avatar}
                 priority
               />
             </div>
             <div className={styles.profileMeta}>
               <h4>{personal.name}</h4>
-              <p>{personal.title} — {personal.university}</p>
-              <span>{personal.location}</span>
+              <p className={styles.profileRole}>{personal.title}</p>
+              <span className={styles.profileUniv}>{personal.university} • {personal.location}</span>
+              <div className={styles.honorsList}>
+                <span className={styles.honorBadge}>Dean’s List</span>
+                <span className={styles.honorBadge}>Drexel Founder Scholar</span>
+                <span className={styles.honorBadge}>STAR Scholar</span>
+              </div>
             </div>
           </div>
         </div>

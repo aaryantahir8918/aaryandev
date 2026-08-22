@@ -7,10 +7,41 @@
   flex-direction: column;
   justify-content: space-between;
   padding-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bgImage {
+  position: absolute;
+  right: 5%;
+  top: 15%;
+  width: 40%;
+  height: 70%;
+  z-index: 0;
+  mix-blend-mode: multiply; /* Blends the white background of the image with the page background seamlessly */
+  pointer-events: none;
+  opacity: 0.9;
+
+  @media (max-width: 900px) {
+    width: 60%;
+    right: -10%;
+    top: 30%;
+    opacity: 0.15; /* More faded on mobile so text is legible */
+  }
 }
 
 .inner {
   @include container;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.textContent {
+  max-width: 650px;
 }
 
 .kicker {
@@ -19,11 +50,12 @@
 
 .title {
   margin-top: 1.5rem;
-  font-size: var(--type-display);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem); /* Reduced size as requested */
   font-weight: 300;
-  line-height: 0.96;
-  max-width: 14ch;
+  line-height: 1.1;
+  max-width: 18ch;
   letter-spacing: -0.02em;
+  color: var(--color-text-primary);
 }
 
 .copy {
@@ -36,6 +68,8 @@
 
 .scroll {
   @include container;
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;

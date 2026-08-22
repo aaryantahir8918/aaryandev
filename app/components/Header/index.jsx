@@ -8,9 +8,9 @@ import MagneticButton from "../MagneticButton";
 import styles from "./Header.module.scss";
 
 const links = [
-  { href: "#projects", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Work" },
   { href: "#contact", label: "Contact" },
 ];
 

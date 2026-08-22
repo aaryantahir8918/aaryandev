@@ -47,14 +47,14 @@ export default function Home() {
         >
           <Hero />
           <Description />
+          <Experience />
+          <Marquee />
           <Projects
             onProjectHover={(hovering) => {
               setCursorActive(hovering);
               setCursorLabel(""); 
             }}
           />
-          <Marquee />
-          <Experience />
           <Contact />
         </main>
       </div>

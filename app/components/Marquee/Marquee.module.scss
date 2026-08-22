@@ -2,13 +2,30 @@
   overflow: hidden;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  padding-block: 1rem;
-
-  p {
-    white-space: nowrap;
-    font-size: var(--type-nav);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-  }
+  padding-block: 1.2rem;
+  background: rgba(0, 0, 0, 0.01);
 }
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  white-space: nowrap;
+  font-size: var(--type-nav);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.dot {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+

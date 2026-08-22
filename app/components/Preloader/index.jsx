@@ -4,17 +4,25 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import styles from "./Preloader.module.scss";
 
-const greetings = ["Hello", "Assalam-o-Alaikum", "Bonjour", "Hola", "Ciao", "Aaryan Tahir"];
+const greetings = ["Hello", "Assalam-o-Alaikum", "Aaryan Tahir"];
 
 export default function Preloader({ onDone }) {
   const rootRef = useRef(null);
   const textRef = useRef(null);
 
   useEffect(() => {
+    // Safety fallback so content is never blocked
+    const fallbackTimer = setTimeout(() => {
+      onDone?.();
+    }, 2200);
+
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline({
         defaults: { ease: "power2.out" },
-        onComplete: () => onDone?.(),
+        onComplete: () => {
+          clearTimeout(fallbackTimer);
+          onDone?.();
+        },
       });
 
       timeline.set(textRef.current, { autoAlpha: 1 });
@@ -22,18 +30,29 @@ export default function Preloader({ onDone }) {
         timeline.call(() => {
           if (textRef.current) textRef.current.textContent = word;
         });
-        timeline.fromTo(textRef.current, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.18 });
-        timeline.to(textRef.current, { y: -10, autoAlpha: 0, duration: 0.16 }, index === greetings.length - 1 ? "+=0.2" : "+=0.13");
+        timeline.fromTo(
+          textRef.current,
+          { y: 15, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.22 }
+        );
+        timeline.to(
+          textRef.current,
+          { y: -10, autoAlpha: 0, duration: 0.18 },
+          index === greetings.length - 1 ? "+=0.25" : "+=0.15"
+        );
       });
 
       timeline.to(rootRef.current, {
         clipPath: "inset(0% 0% 100% 0% round 0 0 100% 100%)",
-        duration: 0.85,
+        duration: 0.7,
         ease: "power4.inOut",
       });
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      clearTimeout(fallbackTimer);
+      ctx.revert();
+    };
   }, [onDone]);
 
   return (
@@ -43,3 +62,4 @@ export default function Preloader({ onDone }) {
     </div>
   );
 }
+

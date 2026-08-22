@@ -16,44 +16,162 @@
 
 .heading {
   margin-top: 0.8rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2.5rem;
   font-size: var(--type-h1);
   font-weight: 300;
 }
 
 .list {
   border-top: 1px solid var(--color-border);
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .row {
   border-bottom: 1px solid var(--color-border);
   display: grid;
-  gap: 1rem;
-  grid-template-columns: 1.2fr 0.6fr 1.2fr;
-  align-items: center;
-  padding-block: 1.6rem;
-  cursor: none;
+  gap: 2rem;
+  grid-template-columns: 1.1fr 1.5fr auto;
+  align-items: start;
+  padding-block: 2.2rem;
+  transition: background-color 0.25s ease;
 
-  h3 {
-    font-size: clamp(1.3rem, 2.3vw, 2.3rem);
-    font-weight: 300;
-    line-height: 1.1;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.015);
   }
 
-  p {
-    font-size: var(--type-caption);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-  }
-
-  span {
-    color: var(--color-text-secondary);
-    font-size: var(--type-nav);
-  }
-
-  @media (max-width: 1000px) {
+  @media (max-width: 1024px) {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-block: 1.8rem;
+  }
+}
+
+.titleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.categoryBadge {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.title {
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.titleLink {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.arrowIcon {
+  font-size: 1.1rem;
+  opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  .titleLink:hover & {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+.roleText {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+  margin: 0.1rem 0 0;
+}
+
+.descCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.description {
+  color: #333333;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.actionsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+
+  @media (max-width: 1024px) {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--color-background-dark);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    background: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  &.codeBtn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
   }
 }
 
@@ -64,24 +182,28 @@
   pointer-events: none;
   background: var(--color-background-dark);
   color: var(--color-background);
-  padding: 1rem 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 6px;
   z-index: 26;
-  mix-blend-mode: normal;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 
   small {
     display: block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
     opacity: 0.7;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    color: #9cb1ff;
   }
 
   strong {
-    font-weight: 400;
+    font-weight: 500;
+    font-size: 0.95rem;
   }
 
   @media (max-width: 900px) {
     display: none;
   }
 }
+

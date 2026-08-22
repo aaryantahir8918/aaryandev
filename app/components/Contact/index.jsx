@@ -40,8 +40,8 @@ export default function Contact() {
           </div>
           
           <div className={styles.ctaWrap}>
-            <RoundedButton href={personal.links.email} className={styles.ctaButton}>
-              Get in touch
+            <RoundedButton href={personal.links.resume} target="_blank" rel="noopener noreferrer" className={styles.ctaButton}>
+              Get Resume
             </RoundedButton>
           </div>
         </div>

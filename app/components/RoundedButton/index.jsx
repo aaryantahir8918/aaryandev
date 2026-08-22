@@ -4,7 +4,7 @@ import gsap from "gsap";
 import MagneticButton from "../MagneticButton";
 import styles from "./RoundedButton.module.scss";
 
-export default function RoundedButton({ children, href, className = "", ...props }) {
+export default function RoundedButton({ children, href, target, rel, className = "", ...props }) {
   const circle = useRef(null);
   const timeline = useRef(null);
   
@@ -37,7 +37,7 @@ export default function RoundedButton({ children, href, className = "", ...props
 
   return (
     <MagneticButton>
-      {href ? <a href={href}>{Content}</a> : Content}
+      {href ? <a href={href} target={target} rel={rel}>{Content}</a> : Content}
     </MagneticButton>
   );
 }

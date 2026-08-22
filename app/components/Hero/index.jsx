@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { personal } from "@/utils/data";
-import { HeadingReveal, CaptionReveal, BodyReveal } from "../TextReveal";
+import { HeadingReveal, BodyReveal } from "../TextReveal";
+import Typewriter from "../Typewriter";
 import ParticleImage from "./ParticleImage";
 import styles from "./Hero.module.scss";
 
@@ -15,7 +16,19 @@ export default function Hero() {
 
       <div className={styles.inner}>
         <div className={styles.textContent}>
-          <CaptionReveal className={styles.kicker}>Based at {personal.university}</CaptionReveal>
+          <motion.p 
+            className={styles.kicker}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 3.2 }}
+          >
+            <Typewriter strings={[
+              "Based at Drexel University",
+              "Engineered Enterprise AI at Exelon",
+              "Founder & Lead Researcher at Vision AI",
+              "Current AI Co-op at Susquehanna (SIG)"
+            ]} />
+          </motion.p>
           <HeadingReveal
             as="h1"
             text={`I am ${personal.brand}, ${personal.title}.`}

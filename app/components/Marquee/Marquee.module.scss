@@ -1,14 +1,23 @@
 .section {
   overflow: hidden;
+  position: relative;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   padding-block: 1rem;
+}
+
+.slider {
+  position: relative;
+  white-space: nowrap;
+  display: flex;
 
   p {
-    white-space: nowrap;
+    position: relative;
+    margin: 0;
     font-size: var(--type-nav);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-text-secondary);
+    padding-right: 30px;
   }
 }

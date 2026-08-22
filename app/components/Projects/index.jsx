@@ -1,17 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import gsap from "gsap";
 import { projects } from "@/utils/data";
 import { CaptionReveal, HeadingReveal } from "../TextReveal";
 import styles from "./Projects.module.scss";
 
-export default function Projects({ onProjectHover }) {
-  const [preview, setPreview] = useState({ show: false, x: 0, y: 0, title: "" });
+const scaleAnimation = {
+  initial: { scale: 0, x: "-50%", y: "-50%" },
+  open: { scale: 1, x: "-50%", y: "-50%", transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] } },
+  closed: { scale: 0, x: "-50%", y: "-50%", transition: { duration: 0.4, ease: [0.32, 0, 0.67, 0] } }
+};
 
-  const updatePosition = (event, title) => {
-    setPreview({ show: true, x: event.clientX + 28, y: event.clientY + 18, title });
-  };
+export default function Projects({ onProjectHover }) {
+  const [modal, setModal] = useState({ active: false, index: 0 });
+  const modalContainer = useRef(null);
+  const cursorLabel = useRef(null);
+  
+  useEffect(() => {
+    const xMoveContainer = gsap.quickTo(modalContainer.current, "left", { duration: 0.8, ease: "power3" });
+    const yMoveContainer = gsap.quickTo(modalContainer.current, "top", { duration: 0.8, ease: "power3" });
+    const xMoveCursorLabel = gsap.quickTo(cursorLabel.current, "left", { duration: 0.45, ease: "power3" });
+    const yMoveCursorLabel = gsap.quickTo(cursorLabel.current, "top", { duration: 0.45, ease: "power3" });
+
+    const handleMouseMove = (e) => {
+      const { clientX, clientY } = e;
+      xMoveContainer(clientX);
+      yMoveContainer(clientY);
+      xMoveCursorLabel(clientX);
+      yMoveCursorLabel(clientY);
+    };
+    
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
     <section id="projects" className={styles.section} data-reveal="section">
@@ -19,38 +42,53 @@ export default function Projects({ onProjectHover }) {
         <CaptionReveal className={styles.kicker}>Selected Projects</CaptionReveal>
         <HeadingReveal as="h2" text="Work" className={styles.heading} />
         <ul className={styles.list}>
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <li
               key={project.title}
               data-reveal="line"
               className={styles.row}
-              onMouseMove={(event) => updatePosition(event, project.title)}
-              onMouseEnter={() => onProjectHover?.(true)}
+              onMouseEnter={() => {
+                setModal({ active: true, index });
+                if (onProjectHover) onProjectHover(true);
+              }}
               onMouseLeave={() => {
-                setPreview((prev) => ({ ...prev, show: false }));
-                onProjectHover?.(false);
+                setModal({ active: false, index });
+                if (onProjectHover) onProjectHover(false);
               }}
             >
-              <h3>{project.title}</h3>
-              <p>{project.role}</p>
-              <span>{project.description}</span>
+              <h3 className={styles.rowTitle}>{project.title}</h3>
+              <p className={styles.rowRole}>{project.role}</p>
+              <span className={styles.rowDesc}>{project.description}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      {preview.show && (
-        <motion.div
-          className={styles.preview}
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1, x: preview.x, y: preview.y }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-        >
-          <small>View</small>
-          <strong>{preview.title}</strong>
-        </motion.div>
-      )}
+      <motion.div
+        ref={modalContainer}
+        variants={scaleAnimation}
+        initial="initial"
+        animate={modal.active ? "open" : "closed"}
+        className={styles.modalContainer}
+      >
+        <div style={{ top: `${modal.index * -100}%` }} className={styles.modalSlider}>
+          {projects.map((project, i) => (
+            <div key={i} className={styles.modal} style={{ backgroundColor: project.color }}>
+              {/* Add next/image here if actual images are provided */}
+            </div>
+          ))}
+        </div>
+      </motion.div>
+      
+      <motion.div 
+        ref={cursorLabel} 
+        variants={scaleAnimation} 
+        initial="initial" 
+        animate={modal.active ? "open" : "closed"} 
+        className={styles.cursorLabel}
+      >
+        View
+      </motion.div>
     </section>
   );
 }

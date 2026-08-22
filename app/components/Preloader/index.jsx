@@ -1,65 +1,62 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import styles from "./Preloader.module.scss";
 
-const greetings = ["Hello", "Assalam-o-Alaikum", "Aaryan Tahir"];
+const words = ["Hello", "Bonjour", "Ciao", "Olà", "よ", "Hallå", "Guten tag", "Hallo"];
+
+const slideUp = {
+  initial: { top: 0 },
+  exit: { top: "-100vh", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 } }
+};
+
+const opacity = {
+  initial: { opacity: 0 },
+  enter: { opacity: 1, transition: { duration: 1, delay: 0.2 } }
+};
 
 export default function Preloader({ onDone }) {
-  const rootRef = useRef(null);
-  const textRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [dimension, setDimension] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
-    // Safety fallback so content is never blocked
-    const fallbackTimer = setTimeout(() => {
-      onDone?.();
-    }, 2200);
+    setDimension({ width: window.innerWidth, height: window.innerHeight });
+  }, []);
 
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        defaults: { ease: "power2.out" },
-        onComplete: () => {
-          clearTimeout(fallbackTimer);
-          onDone?.();
-        },
-      });
+  useEffect(() => {
+    if (index === words.length - 1) {
+      const timeout = setTimeout(() => {
+        onDone();
+      }, 1000);
+      return () => clearTimeout(timeout);
+    }
+    const timeout = setTimeout(() => {
+      setIndex(index + 1);
+    }, index === 0 ? 1000 : 150);
+    return () => clearTimeout(timeout);
+  }, [index, onDone]);
 
-      timeline.set(textRef.current, { autoAlpha: 1 });
-      greetings.forEach((word, index) => {
-        timeline.call(() => {
-          if (textRef.current) textRef.current.textContent = word;
-        });
-        timeline.fromTo(
-          textRef.current,
-          { y: 15, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.22 }
-        );
-        timeline.to(
-          textRef.current,
-          { y: -10, autoAlpha: 0, duration: 0.18 },
-          index === greetings.length - 1 ? "+=0.25" : "+=0.15"
-        );
-      });
+  const initialPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height} Q${dimension.width / 2} ${dimension.height + 300} 0 ${dimension.height} L0 0`;
+  const targetPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height} Q${dimension.width / 2} ${dimension.height} 0 ${dimension.height} L0 0`;
 
-      timeline.to(rootRef.current, {
-        clipPath: "inset(0% 0% 100% 0% round 0 0 100% 100%)",
-        duration: 0.7,
-        ease: "power4.inOut",
-      });
-    }, rootRef);
-
-    return () => {
-      clearTimeout(fallbackTimer);
-      ctx.revert();
-    };
-  }, [onDone]);
+  const curve = {
+    initial: { d: initialPath, transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } },
+    exit: { d: targetPath, transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: 0.3 } }
+  };
 
   return (
-    <div className={styles.preloader} ref={rootRef}>
-      <span ref={textRef} className={styles.text} />
-      <div className={styles.curve} />
-    </div>
+    <motion.div variants={slideUp} initial="initial" exit="exit" className={styles.preloader}>
+      {dimension.width > 0 && (
+        <>
+          <motion.p variants={opacity} initial="initial" animate="enter">
+            <span></span>{words[index]}
+          </motion.p>
+          <svg>
+            <motion.path variants={curve} initial="initial" exit="exit" />
+          </svg>
+        </>
+      )}
+    </motion.div>
   );
 }
-

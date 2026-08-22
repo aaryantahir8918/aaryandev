@@ -27,37 +27,43 @@ export const projects = [
     title: "Vision AI (Drexel Alumni Labs)",
     role: "Edge AI & Threat Detection",
     description:
-      "Autonomous edge-inference computer vision safety platform monitoring 40+ camera feeds simultaneously using Nvidia Jetson devices. 94% detection accuracy, 73% fewer false alarms.",
+      "Autonomous edge-inference computer vision safety platform monitoring 40+ camera feeds simultaneously.",
+    color: "#e3e5e7"
   },
   {
     title: "PM-AI & AVIS Defect Detection",
     role: "Enterprise GenAI • Exelon/PECO",
     description:
-      "Enterprise RAG-powered chatbot trained on 15+ years of departmental data for 100+ active users. Autonomous LLM + computer vision defect detection system, slashing audit overhead by 83%.",
+      "Enterprise RAG-powered chatbot trained on 15+ years of departmental data for 100+ active users.",
+    color: "#d8d3cd"
   },
   {
     title: "CCI-Bot (Drexel CCI)",
     role: "On-Premise Enterprise LLM",
     description:
-      "On-premise LLM chatbot trained on 10+ years of Drexel support data, serving 5,000+ students monthly with 86% satisfaction rate and 20% wait time reduction.",
+      "On-premise LLM chatbot trained on 10+ years of Drexel support data, serving 5,000+ students monthly.",
+    color: "#8c8c8c"
   },
   {
     title: "Aarz",
     role: "AI Agent Architecture",
     description:
-      "Autonomous agent runtime with an adaptive planning loop, local tool-calling protocol, custom persistent memory, and sandboxed code execution pipeline.",
+      "Autonomous agent runtime with an adaptive planning loop, local tool-calling protocol, and custom memory.",
+    color: "#e0dedc"
   },
   {
     title: "Drexel Bench",
     role: "IoT & Smart Campus",
     description:
-      "IoT seating tracker using Raspberry Pi/ESP32, ultrasonic sensors, OLED displays, and a real-time web portal, cutting student wait times by 30% for 1,000+ users.",
+      "IoT seating tracker using Raspberry Pi/ESP32, ultrasonic sensors, OLED displays, and a web portal.",
+    color: "#a4a8aa"
   },
   {
     title: "What's in My Fridge",
     role: "Full Stack Web App",
     description:
-      "Interactive recipe suggestion web app that dynamically generates meal ideas from available pantry ingredients with optimized SQL query structures.",
+      "Interactive recipe suggestion web app that dynamically generates meal ideas from available pantry ingredients.",
+    color: "#c2c7ca"
   },
 ];
 
@@ -72,25 +78,25 @@ export const experiences = [
     company: "Exelon – PECO | Technical Services",
     position: "AI & Automation Intern",
     details:
-      "Deployed PM-AI, an enterprise RAG-powered AI Chatbot trained on 15+ years of data. Engineered AVIS, a fully autonomous LLM + computer vision defect detection system with companion drone automation, reducing audit overhead by 83% and manual labor by 60%.",
+      "Deployed PM-AI, an enterprise RAG-powered AI Chatbot trained on 15+ years of data. Engineered AVIS, a fully autonomous LLM + computer vision defect detection system with companion drone automation.",
   },
   {
     company: "Exelon – PECO | Distribution Standards",
     position: "Preventative Maintenance Engineer Intern",
     details:
-      "Deployed a Department Server to host automated scripts and Power BI dashboards. Automated monthly PUC reporting and Circuit Patrol, saving 20+ hours monthly. Managed 300+ work orders with 100% compliance across 3 PECO territories.",
+      "Deployed a Department Server to host automated scripts and Power BI dashboards. Automated monthly PUC reporting and Circuit Patrol, saving 20+ hours monthly.",
   },
   {
     company: "Drexel University | College of Engineering",
-    position: "Lead Researcher & Founder: Drexel Alumni Labs (Vision AI)",
+    position: "Lead Researcher & Founder: Vision AI",
     details:
-      "Led a team of 5 researchers deploying an edge-inference computer vision safety device on Nvidia Jetson hardware. Achieved 94% detection accuracy and 73% reduction in false alarms across 40+ camera feeds. Co-authoring publication with Drexel faculty.",
+      "Led a team of 5 researchers deploying an edge-inference computer vision safety device on Nvidia Jetson hardware. Achieved 94% detection accuracy and 73% reduction in false alarms.",
   },
   {
-    company: "Drexel University | College of Computing & Informatics (CCI)",
+    company: "Drexel University | College of Computing",
     position: "Senior Technical Ambassador",
     details:
-      "Directed a team of 12 Technical Ambassadors across Canvas, Blackboard, and 20+ hackathons. Engineered an LLM-powered ticket automation system processing 100+ tickets simultaneously, reducing manual support overhead by 70%.",
+      "Directed a team of 12 Technical Ambassadors across Canvas, Blackboard, and 20+ hackathons. Engineered an LLM-powered ticket automation system.",
   },
 ];
 

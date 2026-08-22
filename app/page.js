@@ -11,6 +11,7 @@ import Contact from "./components/Contact";
 import Marquee from "./components/Marquee";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
+import SmoothScroll from "./components/SmoothScroll";
 import { sectionReveal } from "@/utils/animations";
 
 export default function Home() {
@@ -20,13 +21,15 @@ export default function Home() {
   const mainRef = useRef(null);
 
   useEffect(() => {
-    const cleanup = sectionReveal(mainRef);
-    return cleanup;
-  }, []);
+    if (!loading) {
+      const cleanup = sectionReveal(mainRef);
+      return cleanup;
+    }
+  }, [loading]);
 
   return (
-    <>
-      <AnimatePresence>
+    <SmoothScroll>
+      <AnimatePresence mode="wait">
         {loading && <Preloader onDone={() => setLoading(false)} />}
       </AnimatePresence>
 
@@ -44,8 +47,10 @@ export default function Home() {
           <Description />
           <Projects
             onProjectHover={(hovering) => {
+              // We'll let the Projects component handle its own cursor now, 
+              // but we can still hide the global custom cursor if needed.
               setCursorActive(hovering);
-              setCursorLabel(hovering ? "View" : "");
+              setCursorLabel(""); 
             }}
           />
           <Marquee />
@@ -53,6 +58,6 @@ export default function Home() {
           <Contact />
         </main>
       </div>
-    </>
+    </SmoothScroll>
   );
 }

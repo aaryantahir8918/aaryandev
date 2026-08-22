@@ -1,42 +1,155 @@
 @use "../../../styles/mixins" as *;
 
 .footer {
+  position: relative;
   background: var(--color-background-dark);
   color: var(--color-background);
-  padding-block: clamp(60px, 10vw, 120px);
+  padding-top: clamp(4rem, 8vw, 8rem);
+  padding-bottom: 2rem;
+  margin-top: 100px;
+}
+
+.curveContainer {
+  position: absolute;
+  top: -99px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  pointer-events: none;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .inner {
   @include container;
 }
 
-.heading {
-  font-size: var(--type-h1);
-  line-height: 1;
-  font-weight: 300;
-  max-width: 14ch;
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+  flex-wrap: wrap;
+  gap: 2rem;
 }
 
-.links {
-  margin-top: 2rem;
+.titleGroup {
   display: flex;
+  flex-direction: column;
+}
+
+.avatarWrap {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.avatar {
+  width: clamp(60px, 8vw, 100px);
+  height: clamp(60px, 8vw, 100px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.title {
+  font-size: clamp(3.5rem, 8.5vw, 9.5rem);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.ctaWrap {
+  margin-right: 5vw;
+}
+
+.ctaButton {
+  width: clamp(140px, 12vw, 180px) !important;
+  height: clamp(140px, 12vw, 180px) !important;
+  background-color: var(--color-accent) !important;
+  border: none !important;
+}
+
+.contactPills {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 4rem);
   flex-wrap: wrap;
-  gap: 1.3rem;
+}
 
-  a {
-    color: var(--color-background);
-    border-bottom: 1px solid rgb(241 241 241 / 35%);
-    padding-bottom: 0.1rem;
-
-    &:hover {
-      color: #d6d8df;
-    }
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 2.2rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-background);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.05);
   }
 }
 
-.note {
-  margin-top: 2rem;
-  color: rgb(241 241 241 / 70%);
-  max-width: 54ch;
-  font-size: var(--type-body);
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+  margin-block: clamp(3rem, 6vw, 5rem);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.val {
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+.socials {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  a {
+    color: var(--color-background);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 300;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    
+    &:hover {
+      border-color: var(--color-background);
+    }
+  }
 }

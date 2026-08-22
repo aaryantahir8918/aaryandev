@@ -3,47 +3,35 @@
 import { useState, useEffect } from "react";
 import styles from "./Typewriter.module.scss";
 
-export default function Typewriter({ strings, typingSpeed = 50, deletingSpeed = 30, pauseTime = 2000 }) {
+export default function Typewriter({ strings, typingSpeed = 40, pauseTime = 2000 }) {
   const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
 
   useEffect(() => {
-    // Small initial delay so it doesn't start typing while preloader is active
+    const fullText = strings[loopNum % strings.length];
     let timer;
-    const handleType = () => {
-      const i = loopNum % strings.length;
-      const fullText = strings[i];
 
-      setText(
-        isDeleting
-          ? fullText.substring(0, text.length - 1)
-          : fullText.substring(0, text.length + 1)
-      );
-
-      let typeSpeed = isDeleting ? deletingSpeed : typingSpeed;
-
-      if (!isDeleting && text === fullText) {
-        typeSpeed = pauseTime;
-        setIsDeleting(true);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-        typeSpeed = 500;
-      }
-
-      timer = setTimeout(handleType, typeSpeed);
-    };
-
-    // Delay start until entrance animation completes
-    if (text === "" && loopNum === 0 && !isDeleting) {
-      timer = setTimeout(handleType, 3000); 
+    if (text === fullText) {
+      // Done typing: wait 2 seconds, then wipe it clean and move to next string
+      timer = setTimeout(() => {
+        setText("");
+        setLoopNum((prev) => prev + 1);
+      }, pauseTime);
+    } else if (text === "") {
+      // Just starting a string: Wait 3.2s on first load (to sync with preloader), or 500ms on loops
+      const speed = loopNum === 0 ? 3200 : 500; 
+      timer = setTimeout(() => {
+        setText(fullText.substring(0, 1));
+      }, speed);
     } else {
-      timer = setTimeout(handleType, isDeleting ? deletingSpeed : typingSpeed);
+      // In the middle of typing
+      timer = setTimeout(() => {
+        setText(fullText.substring(0, text.length + 1));
+      }, typingSpeed);
     }
 
     return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, strings, typingSpeed, deletingSpeed, pauseTime]);
+  }, [text, loopNum, strings, typingSpeed, pauseTime]);
 
   return (
     <span className={styles.typewriter}>

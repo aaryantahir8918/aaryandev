@@ -23,7 +23,6 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 3.2 }}
           >
             <Typewriter 
-              pauseTime={3000}
               strings={[
                 "Based at Drexel University",
                 "1 year of Experience at Exelon Peco",

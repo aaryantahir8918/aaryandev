@@ -25,8 +25,8 @@ export default function Hero() {
             <Typewriter 
               strings={[
                 "Based at Drexel University",
-                "AI & Automation at Exelon PECO",
-                "Research Founder at Drexel Alumni Labs",
+                "Exelon-PECO AI & Automation Intern (2026)",
+                "Drexel Alumni Labs Research (2025–2026)",
                 "Tech AI Intern at Susquehanna (SIG)"
               ]} 
             />

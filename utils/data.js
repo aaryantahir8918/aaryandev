@@ -19,51 +19,23 @@ export const about = {
   intro:
     "I am a Computer Engineering student at Drexel University building applied AI, automation, and computer-vision systems. My experience spans enterprise AI at Susquehanna International Group and Exelon/PECO, from RAG assistants and agent workflows to utility operations automation and drone-based inspection.",
   detail:
-    "At Drexel Alumni Labs, I founded and lead research on edge-AI safety systems using Jetson Nano and YOLOv8. I enjoy turning complex data and operational needs into practical tools, including LLM audit evaluation, support-ticket automation, and real-time vision pipelines.",
+    "As Founder and Research Lead at Drexel Alumni Labs from June 2025 to September 2026, I led development of an NVIDIA Jetson Nano safety device using YOLOv8 and multimodal detection. I enjoy turning complex data and operational needs into practical tools, from LLM audit evaluation and support-ticket automation to real-time vision systems.",
 };
 
 export const projects = [
   {
-    title: "Custom Multi-Agent Orchestration Harness",
-    role: "Python • MCP • LLM • Agent Architecture",
+    title: "CCI-Bot (College of Computing & Informatics)",
+    role: "Python • Ollama • Hugging Face • Qdrant • MCP • RAG • n8n",
     description:
-      "Built a custom agent runtime with planning, tool-calling, isolated execution, and a persistent memory system.",
-    color: "#e3e5e7"
-  },
-  {
-    title: "CCI-Bot (Drexel CCI)",
-    role: "On-Premise Enterprise LLM",
-    description:
-      "Built an on-premise enterprise chatbot for 5,000+ students monthly, with GPU serving and MLOps.",
+      "Built an on-premise chatbot grounded in 10+ years of Drexel support documentation, serving 5,000+ students monthly. Added an authenticated, read-only MCP server for BookStack search and nightly-refreshed Qdrant embeddings; migrated the initial n8n implementation to Python. Achieved 86% satisfaction and reduced support wait times by 20%.",
     color: "#d8d3cd"
   },
   {
-    title: "Vision AI (Drexel Alumni Labs)",
-    role: "Edge AI • Computer Vision",
+    title: "Custom Multi-Agent Orchestration Harness",
+    role: "Python • MCP • vLLM • Docker • Tailscale • Pytest • FastAPI",
     description:
-      "Developed real-time edge vision systems that monitor 40+ camera feeds on NVIDIA Jetson hardware.",
-    color: "#8c8c8c"
-  },
-  {
-    title: "PM-AI & AVIS Defect Detection",
-    role: "Enterprise RAG • Computer Vision",
-    description:
-      "Deployed an enterprise RAG chatbot and autonomous drone-based defect inspection pipeline for Exelon/PECO.",
-    color: "#e0dedc"
-  },
-  {
-    title: "Drexel Bench",
-    role: "IoT & Smart Campus",
-    description:
-      "Engineered a seat occupancy system using ESP32, ultrasonic sensors, OLED displays, and a web portal.",
-    color: "#a4a8aa"
-  },
-  {
-    title: "What's in My Fridge",
-    role: "Full Stack Web App",
-    description:
-      "Interactive recipe suggestion web app that dynamically generates meal ideas from available pantry ingredients.",
-    color: "#c2c7ca"
+      "Built an agent runtime with a planning loop, tool-calling, sandboxed execution, and persistent memory. Added tool-scope enforcement, rate limiting, a kill switch, and a 60+ scenario regression suite. Connected personal resource servers through Tailscale and deployed Arch Router across two VMs and four GPUs.",
+    color: "#e3e5e7"
   },
 ];
 
@@ -74,7 +46,7 @@ export const experiences = [
     position: "Tech AI Intern",
     period: "September 2026 – March 2027",
     details:
-      "Built AuditBot and an AI Knowledge Bot using RAG, MCP, and agent orchestration. Evaluated LLM audit performance and developed AI workflows for internal knowledge and audit tasks.",
+      "Completed SIG's 8-week Tech AI program covering RAG, MCPs, agent orchestration, context engineering, LoRA, SLMs, and harness engineering. Built AuditBot for the annual audit of 40+ accountants, processing 20,000 requests per day and flagging financial-statement issues, and an AI Knowledge Bot using HippocRAG 2, vector retrieval, and an agentic fallback layer.",
   },
   {
     company: "Exelon – PECO | Technical Services",
@@ -82,7 +54,7 @@ export const experiences = [
     position: "AI & Automation Intern",
     period: "March 2026 – September 2026",
     details:
-      "Developed PM-AI, a distribution-standards chatbot, and AVIS, a vision-language defect-detection system. Built an automated drone-inspection pipeline and workflow automations.",
+      "Built PM-AI, a RAG chatbot for Distribution Standards serving 100+ engineers, and AVIS, a vision-language and LLM defect-detection system for utility inspections. Automated drone image capture and audit-repair workflows, reducing audit overhead by 83% across thousands of daily field-audit records.",
   },
   {
     company: "Exelon – PECO | Distribution Standards",
@@ -90,7 +62,7 @@ export const experiences = [
     position: "Systems Engineer Intern",
     period: "September 2025 – March 2026",
     details:
-      "Built Power BI operational reporting and Python automation for PUC reporting and Circuit Patrol. Supported work orders and field audits across PECO territories.",
+      "Configured an on-premises VM for real-time Power BI reporting serving 50+ engineers. Automated PUC reporting and Circuit Patrol with Python, saving 20+ hours monthly; managed 300+ work orders at 100% compliance and conducted six PECO field audits.",
   },
   {
     company: "Drexel University | College of Engineering",
@@ -98,7 +70,7 @@ export const experiences = [
     position: "Lead Researcher & Founder, Drexel Alumni Labs (Visionii)",
     period: "June 2025 – September 2026",
     details:
-      "Developed a Jetson Nano and YOLOv8 edge-inference safety device with multimodal detection and camera monitoring.",
+      "Led five engineers building a Jetson Nano safety device with YOLOv8 vision and audio-based multimodal detection. Monitored 40+ live camera feeds, achieving 94% detection accuracy, 73% fewer false alarms, and incident response under 60 seconds.",
   },
   {
     company: "Drexel University | College of Computing",
@@ -106,7 +78,7 @@ export const experiences = [
     position: "Technical Ambassador",
     period: "March 2025 – Present",
     details:
-      "Supported College of Computing events and developed an LLM ticket pipeline to automate support-ticket triage.",
+      "Hosted 20+ hackathons and CCI events, coordinating logistics and supporting professors. Built an LLM ticket pipeline for 100+ support tickets at once, using LangChain and Ollama to automate triage and resolution and reduce manual support overhead by 70%.",
   },
 ];
 

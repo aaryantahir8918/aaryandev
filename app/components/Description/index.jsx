@@ -1,4 +1,5 @@
 import { about, personal } from "@/utils/data";
+import Image from "next/image";
 import { BodyReveal, CaptionReveal, HeadingReveal } from "../TextReveal";
 import styles from "./Description.module.scss";
 
@@ -14,7 +15,8 @@ export default function Description() {
           <BodyReveal className={styles.copy}>{about.intro}</BodyReveal>
           <BodyReveal className={styles.copy}>{about.detail}</BodyReveal>
           <a href={personal.links.linkedin} target="_blank" rel="noreferrer" className={styles.aboutLink}>
-            About me
+            <Image src="/logos/linkedin.png" alt="" aria-hidden="true" width={20} height={20} />
+            LinkedIn profile
           </a>
         </div>
         <div className={styles.media} aria-hidden="true" />

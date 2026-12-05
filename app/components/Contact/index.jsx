@@ -70,7 +70,12 @@ export default function Contact() {
             <span className={styles.label}>SOCIALS</span>
             <div className={styles.socials}>
               <MagneticButton><a href={personal.links.github} target="_blank" rel="noreferrer">GitHub</a></MagneticButton>
-              <MagneticButton><a href={personal.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></MagneticButton>
+              <MagneticButton>
+                <a href={personal.links.linkedin} target="_blank" rel="noreferrer" className={styles.linkedinLink}>
+                  <Image src="/logos/linkedin.png" alt="" aria-hidden="true" width={20} height={20} />
+                  LinkedIn
+                </a>
+              </MagneticButton>
               <MagneticButton><a href={personal.links.resume} target="_blank" rel="noreferrer">Resume</a></MagneticButton>
             </div>
           </div>

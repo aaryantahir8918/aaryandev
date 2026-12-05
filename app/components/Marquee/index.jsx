@@ -3,10 +3,45 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import { skills } from "@/utils/data";
 import styles from "./Marquee.module.scss";
 
-const items = [...skills, ...skills, ...skills].join(" • ");
+const iconNames = {
+  "C/C++": "c-cpp",
+  "GitLab CI/CD": "gitlab-ci-cd",
+  "Hugging Face": "hugging-face",
+  "Next.js": "next-js",
+  "NVIDIA Jetson": "nvidia-jetson",
+};
+
+const repeatedSkills = [...skills, ...skills, ...skills];
+
+function SkillItems({ textRef }) {
+  return (
+    <p ref={textRef} className={styles.skillList}>
+      {repeatedSkills.map((skill, index) => {
+        const iconName =
+          iconNames[skill] ??
+          skill.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+        return (
+          <span className={styles.skill} key={`${skill}-${index}`}>
+            <Image
+              src={`/logos/${iconName}.png`}
+              alt=""
+              aria-hidden="true"
+              width={28}
+              height={28}
+              className={styles.skillLogo}
+            />
+            <span>{skill}</span>
+          </span>
+        );
+      })}
+    </p>
+  );
+}
 
 export default function Marquee() {
   const firstText = useRef(null);
@@ -50,8 +85,8 @@ export default function Marquee() {
   return (
     <section className={styles.section} aria-label="Skills marquee">
       <div ref={slider} className={styles.slider}>
-        <p ref={firstText}>{items} • </p>
-        <p ref={secondText}>{items} • </p>
+        <SkillItems textRef={firstText} />
+        <SkillItems textRef={secondText} />
       </div>
     </section>
   );

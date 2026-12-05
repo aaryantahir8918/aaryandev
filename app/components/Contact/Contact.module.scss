@@ -151,5 +151,11 @@
     &:hover {
       border-color: var(--color-background);
     }
+
+    .linkedinLink {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
   }
 }

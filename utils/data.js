@@ -70,6 +70,7 @@ export const projects = [
 export const experiences = [
   {
     company: "Susquehanna International Group (SIG)",
+    logo: "sig",
     position: "Tech AI Intern",
     period: "September 2026 – March 2027",
     details:
@@ -77,6 +78,7 @@ export const experiences = [
   },
   {
     company: "Exelon – PECO | Technical Services",
+    logo: "peco",
     position: "AI & Automation Intern",
     period: "March 2026 – September 2026",
     details:
@@ -84,6 +86,7 @@ export const experiences = [
   },
   {
     company: "Exelon – PECO | Distribution Standards",
+    logo: "peco",
     position: "Systems Engineer Intern",
     period: "September 2025 – March 2026",
     details:
@@ -91,6 +94,7 @@ export const experiences = [
   },
   {
     company: "Drexel University | College of Engineering",
+    logo: "drexel",
     position: "Lead Researcher & Founder, Drexel Alumni Labs (Visionii)",
     period: "June 2025 – September 2026",
     details:
@@ -98,6 +102,7 @@ export const experiences = [
   },
   {
     company: "Drexel University | College of Computing",
+    logo: "drexel",
     position: "Technical Ambassador",
     period: "March 2025 – Present",
     details:

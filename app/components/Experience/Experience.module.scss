@@ -36,6 +36,19 @@
   }
 }
 
+.itemHeader {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.companyLogo {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 64px;
+  object-fit: contain;
+}
+
 .role {
   margin-top: 0.45rem;
   color: var(--color-text-secondary);

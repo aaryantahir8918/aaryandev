@@ -1,4 +1,5 @@
 import { education, experiences } from "@/utils/data";
+import Image from "next/image";
 import { CaptionReveal, HeadingReveal } from "../TextReveal";
 import styles from "./Experience.module.scss";
 
@@ -11,9 +12,21 @@ export default function Experience() {
         <div className={styles.timeline}>
           {experiences.map((item) => (
             <article key={item.company} className={styles.item} data-reveal="line">
-              <h3>{item.company}</h3>
-              <p className={styles.role}>{item.position}</p>
-              <p className={styles.period}>{item.period}</p>
+              <div className={styles.itemHeader}>
+                <Image
+                  src={`/logos/${item.logo}.png`}
+                  alt=""
+                  aria-hidden="true"
+                  width={72}
+                  height={64}
+                  className={styles.companyLogo}
+                />
+                <div>
+                  <h3>{item.company}</h3>
+                  <p className={styles.role}>{item.position}</p>
+                  <p className={styles.period}>{item.period}</p>
+                </div>
+              </div>
               <p className={styles.detail}>
                 {Array.isArray(item.details) ? item.details.join(' ') : item.details}
               </p>

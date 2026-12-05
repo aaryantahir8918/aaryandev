@@ -1,17 +1,17 @@
 export const personalData = {
   name: "Aaryan Tahir",
   profile: '/profile.png',
-  designation: "Electrical & Computer Engineer in the making",
-  description: "Hello! I'm Muhammad Aaryan Tahir, an Electrical and Computer Engineering student at Drexel University with a passion for innovation and problem-solving. I specialize in embedded systems, circuit design, and digital signal processing, with hands-on experience in microcontrollers, C/C++, Python, Arduino, and hardware-software integration.I thrive in dynamic environments that demand creativity and technical expertise. Whether optimizing power systems or developing IoT solutions, I bring precision and innovation to every project. Let's connect and build something great!",
+  designation: "Electrical & Computer Engineer",
+  description: "Hello! I'm Muhammad Aaryan Tahir, an Electrical and Computer Engineering student at Drexel University with enterprise AI experience at Susquehanna International Group and Exelon/PECO. I specialize in AI systems, agent orchestration, RAG, edge computer vision, and on-premise LLM infrastructure.",
   email: 'at3624@drexel.edu',
-  phone: '+1 267 292 1644',
+  phone: '+1 267 581 5623',
   address: 'Philadelphia, PA 19104, United States ',
-  github: 'https://github.com/Aaryanhere',
+  github: 'https://github.com/aaryantahir8918',
   facebook: 'https://www.facebook.com/',
-  linkedIn: 'https://www.linkedin.com/in/aaryan-tahir-807b3b2bb/',
+  linkedIn: 'https://www.linkedin.com/in/aaryandev/',
   twitter: 'https://twitter.com/',
   stackOverflow: 'https://stackoverflow.com',
   leetcode: "https://leetcode.com/",
   devUsername: "aaryan_tahir_6c3500b9021a",
-  resume: "https://drive.google.com/file/d/19OYYgkC8cym_eOqSGMDnyB2OMvG_9RZm/view?usp=sharing"
+  resume: "/resume.pdf"
 }

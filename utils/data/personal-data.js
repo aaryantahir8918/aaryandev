@@ -8,7 +8,7 @@ export const personalData = {
   address: 'Philadelphia, PA 19104, United States ',
   github: 'https://github.com/aaryantahir8918',
   facebook: 'https://www.facebook.com/',
-  linkedIn: 'https://www.linkedin.com/in/aaryandev/',
+  linkedIn: 'https://www.linkedin.com/in/muhammad-aaryan-tahir-807b3b2bb/',
   twitter: 'https://twitter.com/',
   stackOverflow: 'https://stackoverflow.com',
   leetcode: "https://leetcode.com/",

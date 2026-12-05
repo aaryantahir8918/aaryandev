@@ -9,7 +9,7 @@ export const personal = {
   location: "Philadelphia, PA",
   links: {
     github: "https://github.com/aaryantahir8918",
-    linkedin: "https://www.linkedin.com/in/aaryandev/",
+    linkedin: "https://www.linkedin.com/in/muhammad-aaryan-tahir-807b3b2bb/",
     resume: "/resume.pdf",
     email: "mailto:at3624@drexel.edu",
   },

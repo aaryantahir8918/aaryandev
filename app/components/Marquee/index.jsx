@@ -74,7 +74,7 @@ export default function Marquee() {
       }
       gsap.set(firstText.current, { xPercent: xPercent });
       gsap.set(secondText.current, { xPercent: xPercent });
-      xPercent += 0.05 * direction;
+      xPercent += 0.04 * direction;
       requestRef.current = requestAnimationFrame(animate);
     }
     requestRef.current = requestAnimationFrame(animate);

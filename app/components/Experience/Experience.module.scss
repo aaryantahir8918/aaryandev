@@ -44,8 +44,8 @@
 
 .companyLogo {
   flex: 0 0 auto;
-  width: 72px;
-  height: 64px;
+  width: clamp(100px, 12vw, 150px);
+  height: 56px;
   object-fit: contain;
 }
 

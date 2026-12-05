@@ -4,14 +4,14 @@ import SmoothScrollProvider from "./components/SmoothScrollProvider";
 export const metadata = {
   title: "Muhammad Aaryan Tahir",
   description:
-    "I am Muhammad Aaryan Tahir, an Electrical & Computer Engineer building AI and IoT systems.",
+    "I am Muhammad Aaryan Tahir, a Computer Engineering student at Drexel University building AI, automation, and computer-vision systems.",
   alternates: {
     canonical: "https://aaryandev.vercel.app",
   },
   openGraph: {
     title: "Muhammad Aaryan Tahir",
     description:
-      "I am Muhammad Aaryan Tahir, an Electrical & Computer Engineer building AI and IoT systems.",
+      "I am Muhammad Aaryan Tahir, a Computer Engineering student at Drexel University building AI, automation, and computer-vision systems.",
     url: "https://aaryandev.vercel.app",
     siteName: "Aaryan Tahir",
     locale: "en_US",

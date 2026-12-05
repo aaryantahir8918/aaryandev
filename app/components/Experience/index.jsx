@@ -13,6 +13,7 @@ export default function Experience() {
             <article key={item.company} className={styles.item} data-reveal="line">
               <h3>{item.company}</h3>
               <p className={styles.role}>{item.position}</p>
+              <p className={styles.period}>{item.period}</p>
               <p className={styles.detail}>
                 {Array.isArray(item.details) ? item.details.join(' ') : item.details}
               </p>
@@ -21,7 +22,7 @@ export default function Experience() {
         </div>
         <div className={styles.education} data-reveal="line">
           <span>Education</span>
-          <p>{typeof education === 'string' ? education : `${education.degree} — ${education.institution}`}</p>
+          <p>{education}</p>
         </div>
       </div>
     </section>

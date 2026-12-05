@@ -17,9 +17,7 @@ export default function Description() {
             About me
           </a>
         </div>
-        <div className={styles.media} aria-hidden="true">
-          <span>{personal.brand}</span>
-        </div>
+        <div className={styles.media} aria-hidden="true" />
       </div>
     </section>
   );

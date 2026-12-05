@@ -25,9 +25,9 @@ export default function Hero() {
             <Typewriter 
               strings={[
                 "Based at Drexel University",
-                "AI & Automation Experience at Exelon PECO",
-                "Drexel Research Founder & Lead",
-                "AI Co-op at Susquehanna (SIG)"
+                "AI & Automation at Exelon PECO",
+                "Research Founder at Drexel Alumni Labs",
+                "Tech AI Intern at Susquehanna (SIG)"
               ]} 
             />
           </motion.p>
@@ -37,7 +37,7 @@ export default function Hero() {
             className={styles.title}
           />
           <BodyReveal className={styles.copy}>
-            I build and deploy production machine learning systems, real-time edge inference pipelines, and scalable on-premise LLM platforms — bridging deep hardware engineering with applied AI.
+            I build practical AI, automation, and computer-vision systems, from RAG assistants and agent workflows to edge inference and drone-based inspection.
           </BodyReveal>
         </div>
       </div>

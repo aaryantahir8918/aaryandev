@@ -1,11 +1,11 @@
 export const personal = {
   name: "Muhammad Aaryan Tahir",
   brand: "Aaryan Tahir",
-  title: "Electrical & Computer Engineer • AI & Systems Builder",
+  title: "Computer Engineering Student • AI & Systems Builder",
   university: "Drexel University",
-  status: "AI Co-op at Susquehanna International Group (SIG) • Drexel Research",
+  status: "Tech AI Intern at SIG • Drexel University",
   email: "at3624@drexel.edu",
-  phone: "+1 267 581 5623",
+  phone: "+1 267 881 5623",
   location: "Philadelphia, PA",
   links: {
     github: "https://github.com/aaryantahir8918",
@@ -17,9 +17,9 @@ export const personal = {
 
 export const about = {
   intro:
-    "I am an Electrical and Computer Engineering student at Drexel University concentrating in Computer Science, with enterprise AI co-op experience at Susquehanna International Group (SIG) and Exelon/PECO. I build and deploy production AI systems, real-time edge inference pipelines, and scalable on-premise LLM platforms.",
+    "I am a Computer Engineering student at Drexel University building applied AI, automation, and computer-vision systems. My experience spans enterprise AI at Susquehanna International Group and Exelon/PECO, from RAG assistants and agent workflows to utility operations automation and drone-based inspection.",
   detail:
-    "As Lead Researcher and Founder of Drexel Alumni Labs (Vision AI), I lead a team of 5 researchers developing edge-inference computer vision devices that monitor 40+ camera feeds simultaneously on NVIDIA Jetson hardware. My work spans agent orchestration, real-time security systems, and enterprise AI.",
+    "At Drexel Alumni Labs, I founded and lead research on edge-AI safety systems using Jetson Nano and YOLOv8. I enjoy turning complex data and operational needs into practical tools, including LLM audit evaluation, support-ticket automation, and real-time vision pipelines.",
 };
 
 export const projects = [
@@ -70,33 +70,38 @@ export const projects = [
 export const experiences = [
   {
     company: "Susquehanna International Group (SIG)",
-    position: "Artificial Intelligence Co-op",
+    position: "Tech AI Intern",
+    period: "September 2026 – March 2027",
     details:
-      "Completed SIG's 8-week Tech AI program: RAG, MCP, agent orchestration, context engineering, LoRA, SLMs, and harness engineering. Built an automated RAG/LLP pipeline and production-engineered financial-statement extraction with multimodal document processing.",
+      "Built AuditBot and an AI Knowledge Bot using RAG, MCP, and agent orchestration. Evaluated LLM audit performance and developed AI workflows for internal knowledge and audit tasks.",
   },
   {
     company: "Exelon – PECO | Technical Services",
     position: "AI & Automation Intern",
+    period: "March 2026 – September 2026",
     details:
-      "Engineered PM-AI, an enterprise RAG chatbot over 15+ years of departmental data, for 100+ engineers. Built AVIS, a vision-language and LLM defect-detection pipeline with autonomous drone automation.",
+      "Developed PM-AI, a distribution-standards chatbot, and AVIS, a vision-language defect-detection system. Built an automated drone-inspection pipeline and workflow automations.",
   },
   {
     company: "Exelon – PECO | Distribution Standards",
-    position: "Preventative Maintenance Engineer Intern",
+    position: "Systems Engineer Intern",
+    period: "September 2025 – March 2026",
     details:
-      "Provisioned and configured an on-premise VM hosting Power BI dashboards and automated scripts. Managed 30+ active work orders with 100% compliance and conducted 6 field audits across PECO territories.",
+      "Built Power BI operational reporting and Python automation for PUC reporting and Circuit Patrol. Supported work orders and field audits across PECO territories.",
   },
   {
     company: "Drexel University | College of Engineering",
-    position: "Lead Researcher & Founder: Vision AI",
+    position: "Lead Researcher & Founder, Drexel Alumni Labs (Visionii)",
+    period: "June 2025 – September 2026",
     details:
-      "Led a 5-person team building NVIDIA Jetson safety devices that monitor 40+ camera feeds. Achieved 94% detection accuracy and 73% fewer false alarms while delivering 8 security improvements.",
+      "Developed a Jetson Nano and YOLOv8 edge-inference safety device with multimodal detection and camera monitoring.",
   },
   {
     company: "Drexel University | College of Computing",
-    position: "Senior Technical Ambassador",
+    position: "Technical Ambassador",
+    period: "March 2025 – Present",
     details:
-      "Hosted 20+ hackathons and managed 100+ CCI ticket requests. Built an LLM pipeline that processed 1,000+ requests and auto-triaged 78% of tickets.",
+      "Supported College of Computing events and developed an LLM ticket pipeline to automate support-ticket triage.",
   },
 ];
 
@@ -126,4 +131,4 @@ export const skills = [
   "ESP32",
 ];
 
-export const education = "B.S. Electrical and Computer Engineering (Computer Engineering Concentration) — Drexel University • Drexel Founder Scholar • Dean's List • STAR Scholar • Expected June 2025 • GPA 3.72";
+export const education = "Computer Engineering — Drexel University";

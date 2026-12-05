@@ -25,6 +25,8 @@ section {
 .revealWord {
   display: inline-flex;
   overflow: hidden;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 @media (pointer: coarse), (max-width: 900px) {

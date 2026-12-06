@@ -40,7 +40,7 @@ export default function Projects({ onProjectHover }) {
     <section id="projects" className={styles.section} data-reveal="section">
       <div className={styles.inner}>
         <CaptionReveal className={styles.kicker}>Selected Projects</CaptionReveal>
-        <HeadingReveal as="h2" text="Work" className={styles.heading} />
+        <HeadingReveal as="h2" text="Projects" className={styles.heading} />
         <ul className={styles.list}>
           {projects.map((project, index) => (
             <li

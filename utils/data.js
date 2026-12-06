@@ -37,6 +37,34 @@ export const projects = [
       "Built an agent runtime with a planning loop, tool-calling, sandboxed execution, and persistent memory. Added tool-scope enforcement, rate limiting, a kill switch, and a 60+ scenario regression suite. Connected personal resource servers through Tailscale and deployed Arch Router across two VMs and four GPUs.",
     color: "#e3e5e7"
   },
+  {
+    title: "Vision AI (Drexel Alumni Labs)",
+    role: "Edge AI • Computer Vision",
+    description:
+      "Developed real-time edge vision systems that monitor 40+ camera feeds on NVIDIA Jetson hardware.",
+    color: "#8c8c8c"
+  },
+  {
+    title: "PM-AI & AVIS Defect Detection",
+    role: "Enterprise RAG • Computer Vision",
+    description:
+      "Deployed an enterprise RAG chatbot and autonomous drone-based defect inspection pipeline for Exelon/PECO.",
+    color: "#e0dedc"
+  },
+  {
+    title: "Drexel Bench",
+    role: "IoT & Smart Campus",
+    description:
+      "Engineered a seat occupancy system using ESP32, ultrasonic sensors, OLED displays, and a web portal.",
+    color: "#a4a8aa"
+  },
+  {
+    title: "What's in My Fridge",
+    role: "Full Stack Web App",
+    description:
+      "Interactive recipe suggestion web app that dynamically generates meal ideas from available pantry ingredients.",
+    color: "#c2c7ca"
+  },
 ];
 
 export const experiences = [
@@ -45,6 +73,7 @@ export const experiences = [
     logo: "sig-international",
     position: "Tech AI Intern",
     period: "September 2026 – March 2027",
+    preview: "sig-tech-ai-intern",
     details:
       "Completed SIG's 8-week Tech AI program covering RAG, MCPs, agent orchestration, context engineering, LoRA, SLMs, and harness engineering. Built AuditBot for the annual audit of 40+ accountants, processing 20,000 requests per day and flagging financial-statement issues, and an AI Knowledge Bot using HippocRAG 2, vector retrieval, and an agentic fallback layer.",
   },
@@ -53,6 +82,7 @@ export const experiences = [
     logo: "peco-energy",
     position: "AI & Automation Intern",
     period: "March 2026 – September 2026",
+    preview: "peco-ai-automation-intern",
     details:
       "Built PM-AI, a RAG chatbot for Distribution Standards serving 100+ engineers, and AVIS, a vision-language and LLM defect-detection system for utility inspections. Automated drone image capture and audit-repair workflows, reducing audit overhead by 83% across thousands of daily field-audit records.",
   },
@@ -61,6 +91,7 @@ export const experiences = [
     logo: "peco-energy",
     position: "Systems Engineer Intern",
     period: "September 2025 – March 2026",
+    preview: "peco-systems-engineer",
     details:
       "Configured an on-premises VM for real-time Power BI reporting serving 50+ engineers. Automated PUC reporting and Circuit Patrol with Python, saving 20+ hours monthly; managed 300+ work orders at 100% compliance and conducted six PECO field audits.",
   },
@@ -69,6 +100,7 @@ export const experiences = [
     logo: "drexel-university",
     position: "Lead Researcher & Founder, Drexel Alumni Labs (Visionii)",
     period: "June 2025 – September 2026",
+    preview: "drexel-researcher-founder",
     details:
       "Led five engineers building a Jetson Nano safety device with YOLOv8 vision and audio-based multimodal detection. Monitored 40+ live camera feeds, achieving 94% detection accuracy, 73% fewer false alarms, and incident response under 60 seconds.",
   },
@@ -77,6 +109,7 @@ export const experiences = [
     logo: "drexel-university",
     position: "Technical Ambassador",
     period: "March 2025 – Present",
+    preview: "drexel-technical-ambassador",
     details:
       "Hosted 20+ hackathons and CCI events, coordinating logistics and supporting professors. Built an LLM ticket pipeline for 100+ support tickets at once, using LangChain and Ollama to automate triage and resolution and reduce manual support overhead by 70%.",
   },

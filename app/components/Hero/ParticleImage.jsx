@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { reduceMotion } from "@/utils/animations";
 
 export default function ParticleImage() {
   const canvasRef = useRef(null);
@@ -13,19 +14,25 @@ export default function ParticleImage() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
-    
+    if (!ctx) return;
+    const prefersReducedMotion = reduceMotion();
+
     let particles = [];
-    let anim = { entrance: 1, scroll: 0 }; 
-    let w, h;
-    let img = new Image();
+    const anim = { entrance: 1, scroll: 0 };
+    let w = 0;
+    let h = 0;
+    let pixelRatio = 1;
+    const img = new Image();
     let rafId;
-    
+    let entranceTween;
+    let scrollTween;
+
     const offCanvas = document.createElement("canvas");
     const offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
 
     const initParticles = () => {
       particles = [];
-      if (!w || !h || !img.width) return;
+      if (!w || !h || !img.width || !offCtx) return;
 
       let targetW, targetH, targetX, targetY;
       if (w <= 900) {
@@ -40,12 +47,11 @@ export default function ParticleImage() {
         targetY = h * 0.15;
       }
 
-      const scale = Math.min(targetW / img.width, targetH / img.height) * 0.95; 
+      const scale = Math.min(targetW / img.width, targetH / img.height) * 0.95;
       const drawW = Math.floor(img.width * scale);
       const drawH = Math.floor(img.height * scale);
-      
-      let density = Math.max(2, Math.floor(drawW / 120));
-      
+
+      const density = Math.max(2, Math.round(drawW / 260));
       const offsetX = targetX + (targetW - drawW) / 2;
       const offsetY = targetY + (targetH - drawH) / 2;
 
@@ -60,26 +66,30 @@ export default function ParticleImage() {
         for (let x = 0; x < drawW; x += density) {
           const index = (y * drawW + x) * 4;
           const alpha = imgData[index + 3];
-          
-          if (alpha > 50) { 
+
+          if (alpha > 50) {
             const finalX = x + offsetX;
             const finalY = y + offsetY;
-            
-            const angle = Math.random() * Math.PI * 2;
-            const radius = Math.max(w, h) * (0.5 + Math.random() * 1.5);
+
+            const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+            const random = seed - Math.floor(seed);
+            const angle = random * Math.PI * 2;
+            const radius = Math.max(w, h) * (0.35 + random * 0.8);
             const startX = finalX + Math.cos(angle) * radius;
             const startY = finalY + Math.sin(angle) * radius;
-            
+
             const r = imgData[index];
             const g = imgData[index + 1];
             const b = imgData[index + 2];
-            
+
+            const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
             particles.push({
               targetX: finalX,
               targetY: finalY,
               startX,
               startY,
-              color: `rgba(${r},${g},${b},${alpha/255})`
+              size: 0.75 + (1 - luminance) * 0.65,
+              color: `rgba(${r},${g},${b},${alpha / 255})`,
             });
           }
         }
@@ -88,20 +98,22 @@ export default function ParticleImage() {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      
-      const p = Math.min(1, anim.entrance + anim.scroll);
-      
-      if (p > 0.99) return; 
-      
+
+      const progress = Math.min(1, Math.max(0, anim.entrance + anim.scroll));
+      const fade = Math.max(0, 1 - Math.max(0, progress - 0.82) / 0.18);
+      if (fade === 0) return;
+
+      ctx.globalAlpha = fade;
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
-        
-        const currentX = pt.targetX + (pt.startX - pt.targetX) * p;
-        const currentY = pt.targetY + (pt.startY - pt.targetY) * p;
-        
+
+        const currentX = pt.targetX + (pt.startX - pt.targetX) * progress;
+        const currentY = pt.targetY + (pt.startY - pt.targetY) * progress;
+
         ctx.fillStyle = pt.color;
-        ctx.fillRect(currentX, currentY, 1.5, 1.5); 
+        ctx.fillRect(currentX, currentY, pt.size, pt.size);
       }
+      ctx.globalAlpha = 1;
     };
 
     const renderLoop = () => {
@@ -109,51 +121,66 @@ export default function ParticleImage() {
       rafId = requestAnimationFrame(renderLoop);
     };
 
+    const resizeCanvas = () => {
+      if (!canvas.parentElement) return;
+      w = canvas.parentElement.clientWidth;
+      h = canvas.parentElement.clientHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * pixelRatio);
+      canvas.height = Math.round(h * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      if (img.complete && img.width) {
+        initParticles();
+        if (prefersReducedMotion) draw();
+      }
+    };
+
     let resizeTimeout;
     const handleResize = () => {
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        if (!canvas.parentElement) return;
-        w = canvas.width = canvas.parentElement.clientWidth;
-        h = canvas.height = canvas.parentElement.clientHeight;
-        if (img.complete) {
-          initParticles();
-        }
-      }, 200);
+      resizeTimeout = setTimeout(resizeCanvas, 200);
     };
 
+    resizeCanvas();
     window.addEventListener("resize", handleResize);
-    w = canvas.width = canvas.parentElement.clientWidth;
-    h = canvas.height = canvas.parentElement.clientHeight;
 
-    img.src = "/aaryandev-transparent.png"; 
+    img.src = "/aaryandev-transparent.png";
     img.onload = () => {
       initParticles();
+      if (prefersReducedMotion) {
+        anim.entrance = 0;
+        draw();
+        return;
+      }
+
       rafId = requestAnimationFrame(renderLoop);
-      
-      gsap.to(anim, {
+
+      entranceTween = gsap.to(anim, {
         entrance: 0,
         duration: 3.5,
         ease: "power3.inOut",
-        delay: 3.5 
+        delay: 3.5,
       });
-      
-      gsap.to(anim, {
+
+      scrollTween = gsap.to(anim, {
         scroll: 1,
         scrollTrigger: {
           trigger: document.documentElement,
           start: 0,
           end: window.innerHeight,
-          scrub: true
-        }
+          scrub: 0.8,
+        },
       });
     };
 
     return () => {
       window.removeEventListener("resize", handleResize);
       clearTimeout(resizeTimeout);
-      cancelAnimationFrame(rafId);
-      ScrollTrigger.getAll().forEach(t => t.kill());
+      if (rafId) cancelAnimationFrame(rafId);
+      entranceTween?.kill();
+      scrollTween?.scrollTrigger?.kill();
+      scrollTween?.kill();
+      img.onload = null;
     };
   }, []);
 

@@ -6,6 +6,27 @@
   padding-block: 1rem;
 }
 
+.spacer {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+  height: clamp(64px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 10px;
+  padding-block: 0.8rem;
+  background: var(--color-background-dark);
+
+  .skill {
+    color: var(--color-background);
+  }
+
+  .skillLogo {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+}
+
 .slider {
   position: relative;
   white-space: nowrap;

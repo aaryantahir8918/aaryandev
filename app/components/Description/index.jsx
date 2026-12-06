@@ -1,6 +1,7 @@
 import { about, personal } from "@/utils/data";
 import Image from "next/image";
 import { BodyReveal, CaptionReveal, HeadingReveal } from "../TextReveal";
+import Marquee from "../Marquee";
 import styles from "./Description.module.scss";
 
 export default function Description() {
@@ -19,7 +20,7 @@ export default function Description() {
             LinkedIn profile
           </a>
         </div>
-        <div className={styles.media} aria-hidden="true" />
+        <Marquee variant="spacer" />
       </div>
     </section>
   );

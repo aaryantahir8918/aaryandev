@@ -55,11 +55,3 @@
     border-color: var(--color-accent);
   }
 }
-
-.media {
-  grid-column: 1 / -1;
-  margin-top: 2rem;
-  height: clamp(72px, 10vw, 144px);
-  border-radius: 10px;
-  background: var(--color-background-dark);
-}

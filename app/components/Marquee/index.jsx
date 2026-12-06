@@ -43,7 +43,7 @@ function SkillItems({ textRef }) {
   );
 }
 
-export default function Marquee() {
+export default function Marquee({ variant }) {
   const firstText = useRef(null);
   const secondText = useRef(null);
   const slider = useRef(null);
@@ -55,7 +55,7 @@ export default function Marquee() {
     let xPercent = 0;
     let direction = -1;
     
-    gsap.to(slider.current, {
+    const scrollAnimation = gsap.to(slider.current, {
       scrollTrigger: {
         trigger: document.documentElement,
         scrub: 0.25,
@@ -79,11 +79,19 @@ export default function Marquee() {
     }
     requestRef.current = requestAnimationFrame(animate);
     
-    return () => cancelAnimationFrame(requestRef.current);
+    return () => {
+      cancelAnimationFrame(requestRef.current);
+      scrollAnimation.scrollTrigger?.kill();
+      scrollAnimation.kill();
+    };
   }, []);
 
   return (
-    <section className={styles.section} aria-label="Skills marquee">
+    <section
+      className={`${styles.section} ${variant === "spacer" ? styles.spacer : ""}`}
+      aria-label={variant === "spacer" ? undefined : "Skills marquee"}
+      aria-hidden={variant === "spacer" ? true : undefined}
+    >
       <div ref={slider} className={styles.slider}>
         <SkillItems textRef={firstText} />
         <SkillItems textRef={secondText} />

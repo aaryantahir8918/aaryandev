@@ -53,7 +53,7 @@ export default function ParticleImage() {
       const drawW = Math.floor(img.width * scale);
       const drawH = Math.floor(img.height * scale);
 
-      const maxParticles = 24000;
+      const maxParticles = 60000;
       const density = Math.max(2, Math.ceil(Math.sqrt((drawW * drawH) / maxParticles)));
       const offsetX = targetX + (targetW - drawW) / 2;
       const offsetY = targetY + (targetH - drawH) / 2;

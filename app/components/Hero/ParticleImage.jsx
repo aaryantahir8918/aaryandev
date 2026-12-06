@@ -17,13 +17,15 @@ export default function ParticleImage() {
     if (!ctx) return;
     const prefersReducedMotion = reduceMotion();
 
-    let particles = [];
+    let particleGroups = [];
     const anim = { entrance: 1, scroll: 0 };
     let w = 0;
     let h = 0;
     let pixelRatio = 1;
     const img = new Image();
     let rafId;
+    let renderTimeout;
+    let lastFrameTime = 0;
     let entranceTween;
     let scrollTween;
 
@@ -31,7 +33,7 @@ export default function ParticleImage() {
     const offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
 
     const initParticles = () => {
-      particles = [];
+      particleGroups = [];
       if (!w || !h || !img.width || !offCtx) return;
 
       let targetW, targetH, targetX, targetY;
@@ -51,7 +53,8 @@ export default function ParticleImage() {
       const drawW = Math.floor(img.width * scale);
       const drawH = Math.floor(img.height * scale);
 
-      const density = Math.max(2, Math.round(drawW / 260));
+      const maxParticles = 24000;
+      const density = Math.max(2, Math.ceil(Math.sqrt((drawW * drawH) / maxParticles)));
       const offsetX = targetX + (targetW - drawW) / 2;
       const offsetY = targetY + (targetH - drawH) / 2;
 
@@ -62,6 +65,7 @@ export default function ParticleImage() {
 
       const imgData = offCtx.getImageData(0, 0, drawW, drawH).data;
 
+      const groups = new Map();
       for (let y = 0; y < drawH; y += density) {
         for (let x = 0; x < drawW; x += density) {
           const index = (y * drawW + x) * 4;
@@ -83,17 +87,23 @@ export default function ParticleImage() {
             const b = imgData[index + 2];
 
             const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
-            particles.push({
+            const color = `rgba(${r},${g},${b},${alpha / 255})`;
+            let group = groups.get(color);
+            if (!group) {
+              group = [];
+              groups.set(color, group);
+            }
+            group.push({
               targetX: finalX,
               targetY: finalY,
               startX,
               startY,
               size: 0.75 + (1 - luminance) * 0.65,
-              color: `rgba(${r},${g},${b},${alpha / 255})`,
             });
           }
         }
       }
+      particleGroups = [...groups].map(([color, particles]) => ({ color, particles }));
     };
 
     const draw = () => {
@@ -104,21 +114,35 @@ export default function ParticleImage() {
       if (fade === 0) return;
 
       ctx.globalAlpha = fade;
-      for (let i = 0; i < particles.length; i++) {
-        const pt = particles[i];
-
-        const currentX = pt.targetX + (pt.startX - pt.targetX) * progress;
-        const currentY = pt.targetY + (pt.startY - pt.targetY) * progress;
-
-        ctx.fillStyle = pt.color;
-        ctx.fillRect(currentX, currentY, pt.size, pt.size);
+      for (const group of particleGroups) {
+        ctx.fillStyle = group.color;
+        for (const pt of group.particles) {
+          const currentX = pt.targetX + (pt.startX - pt.targetX) * progress;
+          const currentY = pt.targetY + (pt.startY - pt.targetY) * progress;
+          ctx.fillRect(currentX, currentY, pt.size, pt.size);
+        }
       }
       ctx.globalAlpha = 1;
     };
 
-    const renderLoop = () => {
+    const requestRender = () => {
+      if (rafId !== undefined || renderTimeout !== undefined) return;
+
+      const delay = Math.max(0, 1000 / 30 - (performance.now() - lastFrameTime));
+      if (delay > 0) {
+        renderTimeout = setTimeout(() => {
+          renderTimeout = undefined;
+          rafId = requestAnimationFrame(drawFrame);
+        }, delay);
+      } else {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const drawFrame = (time) => {
+      rafId = undefined;
+      lastFrameTime = time;
       draw();
-      rafId = requestAnimationFrame(renderLoop);
     };
 
     const resizeCanvas = () => {
@@ -132,6 +156,7 @@ export default function ParticleImage() {
       if (img.complete && img.width) {
         initParticles();
         if (prefersReducedMotion) draw();
+        else requestRender();
       }
     };
 
@@ -153,17 +178,18 @@ export default function ParticleImage() {
         return;
       }
 
-      rafId = requestAnimationFrame(renderLoop);
-
       entranceTween = gsap.to(anim, {
         entrance: 0,
         duration: 3.5,
         ease: "power3.inOut",
         delay: 3.5,
+        onUpdate: requestRender,
+        onComplete: requestRender,
       });
 
       scrollTween = gsap.to(anim, {
         scroll: 1,
+        onUpdate: requestRender,
         scrollTrigger: {
           trigger: document.documentElement,
           start: 0,
@@ -176,6 +202,7 @@ export default function ParticleImage() {
     return () => {
       window.removeEventListener("resize", handleResize);
       clearTimeout(resizeTimeout);
+      clearTimeout(renderTimeout);
       if (rafId) cancelAnimationFrame(rafId);
       entranceTween?.kill();
       scrollTween?.scrollTrigger?.kill();

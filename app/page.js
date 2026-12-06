@@ -45,7 +45,12 @@ export default function Home() {
         >
           <Hero />
           <Description />
-          <Experience />
+          <Experience
+            onExperienceHover={(hovering) => {
+              setCursorActive(hovering);
+              setCursorLabel("");
+            }}
+          />
           <Marquee />
           <Projects
             onProjectHover={(hovering) => {

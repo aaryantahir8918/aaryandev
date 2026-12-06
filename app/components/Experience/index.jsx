@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { education, experiences, personal } from "@/utils/data";
 import Image from "next/image";
@@ -14,33 +15,51 @@ const scaleAnimation = {
   closed: { scale: 0, x: "-50%", y: "-50%", transition: { duration: 0.4, ease: [0.32, 0, 0.67, 0] } }
 };
 
-export default function Experience() {
+const clampToViewport = (position, size, viewportSize) => {
+  const edge = size / 2 + 12;
+  return viewportSize <= size + 24
+    ? viewportSize / 2
+    : Math.min(Math.max(position, edge), viewportSize - edge);
+};
+
+export default function Experience({ onExperienceHover }) {
   const [modal, setModal] = useState({ active: false, index: 0 });
+  const [portalRoot, setPortalRoot] = useState(null);
   const modalContainer = useRef(null);
   const cursorLabel = useRef(null);
+  const updateCursor = (active) => {
+    const desktopHover = window.matchMedia("(min-width: 1201px) and (pointer: fine)").matches;
+    onExperienceHover?.(desktopHover && active);
+  };
 
   useEffect(() => {
+    setPortalRoot(document.body);
+  }, []);
+
+  useEffect(() => {
+    if (!portalRoot) return;
+
     const xMoveContainer = gsap.quickTo(modalContainer.current, "left", { duration: 0.8, ease: "power3" });
     const yMoveContainer = gsap.quickTo(modalContainer.current, "top", { duration: 0.8, ease: "power3" });
     const xMoveCursorLabel = gsap.quickTo(cursorLabel.current, "left", { duration: 0.45, ease: "power3" });
     const yMoveCursorLabel = gsap.quickTo(cursorLabel.current, "top", { duration: 0.45, ease: "power3" });
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    xMoveContainer(centerX);
+    yMoveContainer(centerY);
+    xMoveCursorLabel(centerX);
+    yMoveCursorLabel(centerY);
 
     const handleMouseMove = (event) => {
-      xMoveContainer(event.clientX);
-      const previewHeight = modalContainer.current.offsetHeight;
-      const previewOffset = previewHeight / 2 + 40;
-      const previewY =
-        event.clientY + previewOffset + previewHeight / 2 > window.innerHeight - 12
-          ? event.clientY - previewOffset
-          : event.clientY + previewOffset;
-      yMoveContainer(previewY);
-      xMoveCursorLabel(event.clientX);
-      yMoveCursorLabel(event.clientY);
+      xMoveContainer(clampToViewport(event.clientX, modalContainer.current.offsetWidth, window.innerWidth));
+      yMoveContainer(clampToViewport(event.clientY, modalContainer.current.offsetHeight, window.innerHeight));
+      xMoveCursorLabel(clampToViewport(event.clientX, cursorLabel.current.offsetWidth, window.innerWidth));
+      yMoveCursorLabel(clampToViewport(event.clientY, cursorLabel.current.offsetHeight, window.innerHeight));
     };
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [portalRoot]);
 
   return (
     <section id="experience" className={styles.section} data-reveal="section">
@@ -53,10 +72,22 @@ export default function Experience() {
               key={item.position}
               className={styles.item}
               data-reveal="line"
-              onMouseEnter={() => setModal({ active: true, index })}
-              onMouseLeave={() => setModal({ active: false, index })}
-              onFocus={() => setModal({ active: true, index })}
-              onBlur={() => setModal({ active: false, index })}
+              onMouseEnter={() => {
+                setModal({ active: true, index });
+                updateCursor(true);
+              }}
+              onMouseLeave={() => {
+                setModal({ active: false, index });
+                updateCursor(false);
+              }}
+              onFocus={() => {
+                setModal({ active: true, index });
+                updateCursor(true);
+              }}
+              onBlur={() => {
+                setModal({ active: false, index });
+                updateCursor(false);
+              }}
             >
               <a
                 href={`${personal.links.resume}#page=1`}
@@ -72,15 +103,13 @@ export default function Experience() {
                     height={64}
                     className={styles.companyLogo}
                   />
-                  <div>
-                    <h3>{item.company}</h3>
-                    <p className={styles.role}>{item.position}</p>
-                    <p className={styles.period}>{item.period}</p>
-                  </div>
+                  <h3>{item.company}</h3>
                 </div>
-                <p className={styles.detail}>
-                  {Array.isArray(item.details) ? item.details.join(" ") : item.details}
-                </p>
+                <div className={styles.itemMeta}>
+                  <p className={styles.role}>{item.position}</p>
+                  <p className={styles.period}>{item.period}</p>
+                </div>
+                <p className={styles.detail}>{item.details}</p>
                 <span className={styles.viewLink}>View resume ↗</span>
               </a>
             </article>
@@ -92,35 +121,50 @@ export default function Experience() {
         </div>
       </div>
 
-      <motion.div
-        ref={modalContainer}
-        variants={scaleAnimation}
-        initial="initial"
-        animate={modal.active ? "open" : "closed"}
-        className={styles.modalContainer}
-        aria-hidden="true"
-      >
-        <div className={styles.previewFrame}>
-          <Image
-            src={`/resume-sections/${experiences[modal.index].preview}.png`}
-            alt=""
-            fill
-            sizes="(max-width: 900px) 0px, 70vw"
-            className={styles.previewImage}
-          />
-        </div>
-      </motion.div>
+      {portalRoot &&
+        createPortal(
+          <>
+            <motion.div
+              ref={modalContainer}
+              variants={scaleAnimation}
+              initial="initial"
+              animate={modal.active ? "open" : "closed"}
+              className={styles.modalContainer}
+              aria-hidden="true"
+            >
+              <div style={{ top: `${modal.index * -100}%` }} className={styles.modalSlider}>
+                {experiences.map((item) => (
+                  <div key={item.position} className={styles.modal}>
+                    <div className={styles.resumePreview}>
+                      <div className={styles.resumeHeading}>
+                        <h3>{item.company}</h3>
+                        <span>{item.period}</span>
+                      </div>
+                      <p className={styles.resumeRole}>{item.position}</p>
+                      <ul className={styles.resumeBullets}>
+                        {item.resumeBullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
-      <motion.div
-        ref={cursorLabel}
-        variants={scaleAnimation}
-        initial="initial"
-        animate={modal.active ? "open" : "closed"}
-        className={styles.cursorLabel}
-        aria-hidden="true"
-      >
-        View
-      </motion.div>
+            <motion.div
+              ref={cursorLabel}
+              variants={scaleAnimation}
+              initial="initial"
+              animate={modal.active ? "open" : "closed"}
+              className={styles.cursorLabel}
+              aria-hidden="true"
+            >
+              View
+            </motion.div>
+          </>,
+          portalRoot
+        )}
     </section>
   );
 }

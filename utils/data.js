@@ -73,16 +73,27 @@ export const experiences = [
     logo: "sig-international",
     position: "Tech AI Intern",
     period: "September 2026 – March 2027",
-    preview: "sig-tech-ai-intern",
+    resumeBullets: [
+      "Completed SIG's 8-week Tech AI program: RAG, MCPs, agent orchestration, context engineering, LoRA, SLMs, harness engineering.",
+      "Built AuditBot, automating SIG LLP’s annual audit for 40+ accountants; 20,000 requests per day, flagging financial-statement issues.",
+      "Engineered AuditBot end-to-end: a VM-hosted, load-balanced web app; OCR and deterministic checks feed LLM-based audit evaluation.",
+      "Developed SIG's AI Knowledge Bot on a HippoRAG 2 architecture based on vector retrieval seeding knowledge-graph search.",
+      "Powered by embedding-based retrieval, knowledge-graph RAG, and an agentic fallback layer answering when retrieval evidence runs thin.",
+    ],
     details:
-      "Completed SIG's 8-week Tech AI program covering RAG, MCPs, agent orchestration, context engineering, LoRA, SLMs, and harness engineering. Built AuditBot for the annual audit of 40+ accountants, processing 20,000 requests per day and flagging financial-statement issues, and an AI Knowledge Bot using HippocRAG 2, vector retrieval, and an agentic fallback layer.",
+      "Completed SIG's 8-week Tech AI program covering RAG, MCPs, agent orchestration, context engineering, LoRA, SLMs, and harness engineering. Built AuditBot for the annual audit of 40+ accountants, processing 20,000 requests per day and flagging financial-statement issues, and an AI Knowledge Bot using HippoRAG 2, vector retrieval, and an agentic fallback layer.",
   },
   {
     company: "Exelon – PECO | Technical Services",
     logo: "peco-energy",
     position: "AI & Automation Intern",
     period: "March 2026 – September 2026",
-    preview: "peco-ai-automation-intern",
+    resumeBullets: [
+      "Engineered PM-AI, a RAG chatbot for Distribution Standards: vector-indexed standards, hybrid retrieval, serving 100+ engineers.",
+      "Built AVIS, a vision-language model + LLM defect-detection system for utility infrastructure inspection, deployed for field crews.",
+      "Built the AVIS pipeline: an autonomous drone captures field images; multimodal LLMs audit repairs against PDF-extracted work orders.",
+      "Cut audit workflow overhead by 83% via AVIS and PECO automations, processing thousands of daily field-audit records.",
+    ],
     details:
       "Built PM-AI, a RAG chatbot for Distribution Standards serving 100+ engineers, and AVIS, a vision-language and LLM defect-detection system for utility inspections. Automated drone image capture and audit-repair workflows, reducing audit overhead by 83% across thousands of daily field-audit records.",
   },
@@ -91,7 +102,11 @@ export const experiences = [
     logo: "peco-energy",
     position: "Systems Engineer Intern",
     period: "September 2025 – March 2026",
-    preview: "peco-systems-engineer",
+    resumeBullets: [
+      "Provisioned and configured an on-premises VM hosting Power BI dashboards with real-time operational reporting, serving 50+ engineers.",
+      "Automated PUC reporting + Circuit Patrol with deterministic Python scripts, stateless, headless, VM-hosted, saving 20+ hours monthly.",
+      "Managed 300+ work orders with 100% compliance via prioritization and tracking; conducted 6 field audits across PECO territories.",
+    ],
     details:
       "Configured an on-premises VM for real-time Power BI reporting serving 50+ engineers. Automated PUC reporting and Circuit Patrol with Python, saving 20+ hours monthly; managed 300+ work orders at 100% compliance and conducted six PECO field audits.",
   },
@@ -100,7 +115,12 @@ export const experiences = [
     logo: "drexel-university",
     position: "Lead Researcher & Founder, Drexel Alumni Labs (Visionii)",
     period: "June 2025 – September 2026",
-    preview: "drexel-researcher-founder",
+    resumeBullets: [
+      "Led 5 engineers creating an NVIDIA Jetson Nano edge-inference safety device running YOLOv8 vision models for campus threat detection.",
+      "Fine-tuned YOLOv8 to detect firearms, aggression, and falls; layered audio detection of calls for help - multimodal edge inference.",
+      "Monitored 40+ live camera feeds; cut incident response to under 60 seconds with 94% detection accuracy and 73% fewer false alarms.",
+      "Co-authoring a Drexel publication on AI security deployment architecture covering the Visionii edge-inference pipeline.",
+    ],
     details:
       "Led five engineers building a Jetson Nano safety device with YOLOv8 vision and audio-based multimodal detection. Monitored 40+ live camera feeds, achieving 94% detection accuracy, 73% fewer false alarms, and incident response under 60 seconds.",
   },
@@ -109,7 +129,11 @@ export const experiences = [
     logo: "drexel-university",
     position: "Technical Ambassador",
     period: "March 2025 – Present",
-    preview: "drexel-technical-ambassador",
+    resumeBullets: [
+      "Hosted 20+ hackathons and multiple CCI events, coordinating logistics, scheduling, and student juries, as well as aiding professors.",
+      "Built an LLM ticket pipeline that processes 100+ CCI support tickets at once, routing them to the correct on-call ambassador staff.",
+      "Auto-triage and auto-resolve support tickets with LangChain + Ollama; cut manual support overhead by 70% at CCI’s help desk.",
+    ],
     details:
       "Hosted 20+ hackathons and CCI events, coordinating logistics and supporting professors. Built an LLM ticket pipeline for 100+ support tickets at once, using LangChain and Ollama to automate triage and resolution and reduce manual support overhead by 70%.",
   },

@@ -37,6 +37,7 @@
   display: grid;
   grid-template-columns: 1.2fr 0.6fr 1.2fr;
   gap: 1rem;
+  column-gap: 2rem;
   align-items: center;
   padding-block: 1.5rem;
   color: inherit;
@@ -76,10 +77,11 @@
 }
 
 .role {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: var(--type-caption);
+  font-weight: 500;
 }
 
 .period {
@@ -164,9 +166,12 @@
 }
 
 .resumeRole {
+  margin-top: 0.1rem;
+  color: #222;
   font-size: clamp(0.62rem, 0.72vw, 0.7rem);
   font-style: italic;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .resumeBullets {
